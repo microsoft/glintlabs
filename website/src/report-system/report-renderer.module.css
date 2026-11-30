@@ -618,8 +618,9 @@
 }
 
 .report:not(.annualReport) .sectionStart {
-  padding-top: 40px;
-  margin-top: 48px;
+  --report-section-spacing: 56px;
+  padding-top: var(--report-section-spacing);
+  margin-top: var(--report-section-spacing);
 }
 
 .paragraphBreak {
@@ -761,7 +762,7 @@
   background: #fff;
 }
 
-.briefCard > .sectionStart {
+.report .briefCard > .sectionStart {
   padding: 0;
   margin: 0;
   border: 0;
@@ -796,10 +797,14 @@
   color: var(--report-text);
   font-family: "Segoe Sans", "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif;
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 550;
   line-height: 36px;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+
+.textCallout strong {
+  font-weight: inherit;
 }
 
 .paragraph,
@@ -814,19 +819,27 @@
   min-width: 0;
   margin: 0 0 var(--spacingVerticalXXL, 24px);
   padding: 0;
-  overflow: hidden;
   overflow-wrap: anywhere;
-  border: 1px solid var(--report-light-blue, #cedeff);
-  border-radius: var(--borderRadiusXLarge, 20px);
   color: var(--report-text);
-  background: var(--colorNeutralBackground1, #fff);
   font-family: var(--fontFamilyBase, "Segoe UI", "Segoe UI Variable Text", sans-serif);
   font-size: var(--fontSizeBase300, 14px);
   line-height: var(--lineHeightBase300, 20px);
 }
 
+.reportTableCard {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--report-light-blue, #cedeff);
+  border-radius: var(--borderRadiusXLarge, 20px);
+  background: var(--colorNeutralBackground1, #fff);
+}
+
 .reportTable .accessibleDataScroller {
   margin-top: 0;
+}
+
+.reportTable .accessibleDataScroller[data-fit-headings="true"] thead tr > * {
+  white-space: pre;
 }
 
 .reportTable .accessibleDataScroller:focus-visible {
@@ -850,11 +863,13 @@
   text-align: left;
 }
 
-.reportTable caption:not(.visuallyHidden) {
-  padding: var(--spacingVerticalXXL, 24px) var(--spacingHorizontalXXL, 24px);
-  font-size: 20px;
-  font-weight: 600;
+.reportTableTitle {
+  margin: 0 0 calc(var(--spacingVerticalM, 12px) + 2px);
+  font-size: var(--fontSizeBase600, 24px);
+  font-weight: var(--fontWeightSemibold, 600);
+  line-height: var(--lineHeightBase600, 32px);
   text-align: left;
+  color: var(--report-heading);
 }
 
 .reportTable th,
@@ -891,8 +906,16 @@
   border-top: 1px solid var(--report-rule);
   font-size: 12px;
   line-height: 18px;
-  font-style: italic;
+  font-style: normal;
   white-space: pre-line;
+}
+
+.reportTable figcaption p {
+  margin: 0;
+}
+
+.reportTable figcaption p + p {
+  margin-top: var(--spacingVerticalM, 12px);
 }
 
 .paragraph,

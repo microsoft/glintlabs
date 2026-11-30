@@ -41,6 +41,10 @@ export function ComparisonChart({ block }: { block: ComparisonBlock }) {
       {series.map((label, index) => <li key={index}><i data-series={index} aria-hidden="true" />{label}</li>)}
     </ul>;
   }
+  function categoryLabel(id: string, label: string) {
+    const note = presentation?.categoryNotes?.[id];
+    return <h4>{label}{note ? <span className={styles.categoryNote}>{note}</span> : null}</h4>;
+  }
   return <figure className={styles.figure} data-comparison-type={block.type}
     data-comparison-layout={sourceBars ? "source-bars" : undefined}
     style={sourceColors ? { "--comparison-primary": sourceColors[0], "--comparison-secondary": sourceColors[1],
@@ -58,7 +62,7 @@ export function ComparisonChart({ block }: { block: ComparisonBlock }) {
       role={block.type === "grouped-column-comparison" ? "region" : undefined}
       aria-label={block.type === "grouped-column-comparison" ? `${title}: chart categories` : undefined}>
       {groups.map(group => <section key={group.id} className={styles.group} aria-label={group.label}>
-        {horizontal || panels ? <h4>{group.label}</h4> : null}
+        {horizontal || panels ? categoryLabel(group.id, group.label) : null}
         <div className={styles.plot}>
         <div className={horizontal ? styles.bars : panelStyle === "percentages" ? styles.percentages : styles.columns}>
           {group.values.map((value, index) => <div key={index} className={styles.mark}
@@ -79,12 +83,13 @@ export function ComparisonChart({ block }: { block: ComparisonBlock }) {
           </span> : null}
         </div>
         {presentation?.showDifference && !annotation && group.values.length === 2 ? <p className={styles.difference}
-          aria-label={`${group.series[0]} minus ${group.series[1]}: ${percentagePointDifference(group.values[0], group.values[1], presentation.valueDecimals)} (percentage points)`}>
+          aria-label={`${presentation.differenceLabel?.trim() || `${group.series[0]} minus ${group.series[1]}`}: ${percentagePointDifference(group.values[0], group.values[1], presentation.valueDecimals)} (percentage points)`}>
           <strong>{percentagePointDifference(group.values[0], group.values[1], presentation.valueDecimals)}</strong>
-          <span>{group.series[0]} minus {group.series[1]}</span>
+          {(presentation.differenceLabel ?? `${group.series[0]} minus ${group.series[1]}`).trim()
+            ? <span>{presentation.differenceLabel ?? `${group.series[0]} minus ${group.series[1]}`}</span> : null}
         </p> : null}
         </div>
-        {!horizontal && !panels ? <h4>{group.label}</h4> : null}
+        {!horizontal && !panels ? categoryLabel(group.id, group.label) : null}
         {panels ? legend(group.series, group.label) : null}
       </section>)}
     </div>
@@ -98,7 +103,8 @@ export function ComparisonChart({ block }: { block: ComparisonBlock }) {
         <caption>{title} · Percentage values in source order</caption>
         <thead><tr><th scope="col">Category</th><th scope="col">Series</th><th scope="col">Percentage</th></tr></thead>
         <tbody>{groups.flatMap(group => group.values.map((value, index) => <tr key={`${group.id}-${index}`}>
-          <th scope="row">{group.label}</th><td>{group.series[index]}</td><td>{valueLabel(group.id, index, value)}</td>
+          <th scope="row">{group.label}{presentation?.categoryNotes?.[group.id]
+            ? ` (${presentation.categoryNotes[group.id]})` : ""}</th><td>{group.series[index]}</td><td>{valueLabel(group.id, index, value)}</td>
         </tr>))}</tbody>
       </table>
     </div>

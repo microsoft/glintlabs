@@ -72,13 +72,18 @@ test("reader parsing retains saved header framing and hidden chart legends", () 
       { id: "columns", type: "grouped-column-comparison", title: "Synthetic chart",
         subtitle: "Synthetic fixture", sourceNote: "Source: Synthetic fixture.",
         series: ["Favorable"], groups: [{ id: "first", label: "First", values: [80] }],
-        presentation: { title: "Synthetic chart", showLegend: false },
+        presentation: { title: "Synthetic chart", showLegend: false, differenceLabel: "Worthwhile listening gap",
+          categoryNotes: { first: "n = 64" } },
         source: { part: "word/document.xml", index: 2 } },
     ],
   })));
   assert.equal(manifest.blocks[1].type, "image");
   assert.deepEqual(manifest.blocks[1].type === "image" && manifest.blocks[1].presentation, presentation);
   assert.equal(manifest.blocks[2].type === "grouped-column-comparison" && manifest.blocks[2].presentation?.showLegend, false);
+  assert.equal(manifest.blocks[2].type === "grouped-column-comparison" &&
+    manifest.blocks[2].presentation?.differenceLabel, "Worthwhile listening gap");
+  assert.equal(manifest.blocks[2].type === "grouped-column-comparison" &&
+    manifest.blocks[2].presentation?.categoryNotes?.first, "n = 64");
 });
 
 test("accepts current Studio line charts and rejects mismatched period matrices", () => {

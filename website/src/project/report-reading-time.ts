@@ -23,6 +23,7 @@ function blockText(block: ReportBlock): (string | undefined)[] {
       return [block.eyebrow, ...(block.accessibleData ? dataText(block.accessibleData) : [])];
     case "data-visual-source":
       return [...dataText(block.data, block.tablePresentation?.showTitle !== false),
+        block.tablePresentation?.note,
         ...(!block.tablePresentation ? [block.presentation?.xAxisLabel, block.presentation?.yAxisLabel] : [])];
     case "visual-placeholder":
     case "unsupported":
@@ -70,12 +71,14 @@ function blockText(block: ReportBlock): (string | undefined)[] {
     case "grouped-bar-comparison":
       return [block.presentation?.title ?? block.title, block.presentation?.subtitle ?? block.subtitle,
         block.presentation?.xAxisLabel, block.presentation?.yAxisLabel,
-        ...block.series, ...block.groups.map(group => group.label), block.presentation?.note,
+        ...block.series, ...block.groups.flatMap(group => [group.label, block.presentation?.categoryNotes?.[group.id]]),
+        block.presentation?.showDifference ? block.presentation.differenceLabel : undefined, block.presentation?.note,
         block.presentation?.sourceNote ?? block.sourceNote];
     case "comparison-panel-group":
       return [block.presentation?.title ?? block.title, block.presentation?.subtitle ?? block.subtitle,
         block.presentation?.xAxisLabel, block.presentation?.yAxisLabel,
-        ...block.panels.flatMap(panel => [panel.title, ...panel.series]), block.presentation?.note,
+        ...block.panels.flatMap(panel => [panel.title, block.presentation?.categoryNotes?.[panel.id], ...panel.series]),
+        block.presentation?.showDifference ? block.presentation.differenceLabel : undefined, block.presentation?.note,
         block.presentation?.sourceNote ?? block.sourceNote];
     case "coefficient-heatmap":
       return [block.presentation?.title ?? block.title, block.presentation?.subtitle, ...block.columns,

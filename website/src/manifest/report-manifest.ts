@@ -163,6 +163,8 @@ export type ChartPresentation = z.infer<typeof chartPresentationSchema>;
 export const comparisonPresentationSchema = chartPresentationSchema.extend({
   valueDecimals: z.number().int().min(0).max(3).optional(),
   showDifference: z.boolean().optional(),
+  differenceLabel: z.string().max(240).optional(),
+  categoryNotes: z.record(z.string().min(1), z.string().max(120)).optional(),
   showLegend: z.boolean().optional(),
   panelStyle: z.enum(["bars", "columns", "percentages"]).optional(),
   sourceBars: z.object({
@@ -320,6 +322,7 @@ export const reportBlockSchema = z.discriminatedUnion("type", [
       headerRow: z.boolean(),
       showTitle: z.boolean(),
       tone: z.enum(["blue", "neutral"]),
+      note: z.string().max(2000).optional(),
     }).optional(),
   }).refine(block => !block.tablePresentation || (
     block.data.rows.every(row => row.cells.length === block.data.columns.length) &&

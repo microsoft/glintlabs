@@ -76,6 +76,41 @@ destination hashes and their intentional-difference descriptions change.
 No November draft, Word document, image, package, or publication approval is
 included in this compatibility change.
 
+The November 28 authoring follow-up corrects the brief-card section-spacing
+cascade, uses full-width naturally wrapping comparison headings, and integrates
+visible table titles above the rounded table border with chart-matching typography,
+keeping the existing colored column headers. Optional table notes render
+in italics independently of plain source text. Optional comparison descriptions
+and row-ID-keyed supporting labels retain authored text through reader parsing;
+calculated differences and original data values remain unchanged. Reading-time
+estimates include this additional displayed copy. Historical combined table
+source text is preserved rather than heuristically split.
+Section headings and dividers use 56px spacing on either side of the rule;
+the compact brief card and Annual Report spacing remain unchanged.
+Native tables prioritize unwrapped column headings when all headings fit their
+available width. Narrow tables retain wrapping; resize and font-load checks
+recalculate the layout without changing table data or authored line breaks.
+Column charts remove 16px of unused label headroom while retaining the existing
+bar-height scale, 100% label clearance, and compact horizontal mobile layout.
+Text callouts match the production Annual Report's 550 font weight, including
+imported bold runs within the callout; ordinary paragraph emphasis is unchanged.
+
+The November 30 report package is authorized for the private staging site only,
+pending Megan's review. It uses the latest supplied Word document plus her four
+screenshots for the two charts, manager-activity table, and AI-listening callout.
+All 46 imported Word text blocks and all three source hyperlinks are preserved.
+The "2 actions" chart value uses 80.5% from the Word prose, displayed as 81% in
+Megan's screenshot; the original embedded chart's 80% remains in `wordSource`.
+Other underlying chart precision is retained with whole-percent display labels.
+The package's local-website approval is permission to render this exact revision
+on staging, not Megan's editorial approval or permission to publish production.
+Do not promote this report until the maintainer supplies Megan's approval.
+Original Word documents, screenshots, and private working drafts are not tracked.
+The deployment also restores the repository-aware Pages base path removed by
+the release-98 rollback: private staging uses its assigned domain root, while
+production retains `/glintlabs`. Export, asset verification, and local/browser
+previews share the same selection; a regression test exercises both repositories.
+
 1. All source paths move under `website/`, except
    `.github/workflows/site-ci.yml`, which belongs at the destination root.
    The original Node application retains its root-relative routes. The separate

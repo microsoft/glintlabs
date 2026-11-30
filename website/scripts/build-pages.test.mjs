@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
@@ -9,6 +10,31 @@ import ts from "typescript";
 import vm from "node:vm";
 import { createRequire } from "node:module";
 import { readerFile, readerSource, readerTelemetryConfig } from "./build-pages.mjs";
+
+test("private staging emits root asset URLs while production retains its project prefix", () => {
+  for (const [repository, expectedBase] of [
+    ["microsoft/glintlabs_staging", ""],
+    ["microsoft/glintlabs", "/glintlabs"],
+    ["example/fork", "/glintlabs"],
+  ]) {
+    const result = spawnSync(process.execPath, ["--experimental-strip-types", "--input-type=module", "-e", `
+      const { pagesBasePath, readerSource } = await import("./scripts/build-pages.mjs");
+      console.log(JSON.stringify({
+        base: pagesBasePath,
+        css: readerSource('a{background:url("/figma/example.svg")}', "example.css"),
+      }));
+    `], {
+      cwd: new URL("../", import.meta.url),
+      env: { ...process.env, GITHUB_REPOSITORY: repository },
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), {
+      base: expectedBase,
+      css: `a{background:url("${expectedBase}/figma/example.svg")}`,
+    }, repository);
+  }
+});
 
 async function readerComponent(file, name, props) {
   const url = new URL(file, import.meta.url);
@@ -45,6 +71,17 @@ test("reader keeps editable Word tables at their exact shape without N/A padding
   });
   assert.match(blankHeading, /<thead><tr><td><\/td><th scope="col">Gap<\/th>/);
   assert.doesNotMatch(blankHeading, /Column 1|<th[^>]*><\/th>/);
+  const withNotes = await readerComponent("../src/report-system/report-table.tsx", "ReportTable", {
+    block: { ...block, data: { ...block.data, sourceNote: "Source: Synthetic survey." },
+      tablePresentation: { ...block.tablePresentation, note: "Illustrative comparison." } },
+  });
+  assert.match(withNotes, /<p><em>Illustrative comparison\.<\/em><\/p><p>Source: Synthetic survey\.<\/p>/);
+  const titled = await readerComponent("../src/report-system/report-table.tsx", "ReportTable", {
+    block: { ...block, tablePresentation: { ...block.tablePresentation, showTitle: true } },
+  });
+  assert.match(titled, /<h3 class="reportTableTitle">Synthetic activity table<\/h3><figure class="reportTableCard">/);
+  assert.match(titled, /<caption class="visuallyHidden">Synthetic activity table<\/caption>/);
+  assert.doesNotMatch(markup, /<h3/);
 });
 
 test("reader retains chart axes, plain columns, optional notes and exact evidence values", async () => {
@@ -72,6 +109,15 @@ test("reader retains chart axes, plain columns, optional notes and exact evidenc
   assert.doesNotMatch(hidden, /<ul class="legend"/);
   assert.match(hidden, /aria-label="Favorable: 80%"/);
   assert.match(hidden, /<td>Favorable<\/td><td>80%<\/td>/);
+  const withLabels = await readerComponent("../src/visualization/comparison-charts.tsx", "ComparisonChart", {
+    block: { ...block, presentation: { ...block.presentation, categoryNotes: { two: "n = 64" } } },
+  });
+  assert.match(withLabels, /2 actions<span class="categoryNote">n = 64<\/span>/);
+  const pair = { ...block, type: "grouped-bar-comparison", series: ["Favorable", "Unfavorable"],
+    groups: [{ id: "pair", label: "Condition", values: [87, 39] }],
+    presentation: { ...block.presentation, differenceLabel: "Worthwhile listening gap" } };
+  const description = await readerComponent("../src/visualization/comparison-charts.tsx", "ComparisonChart", { block: pair });
+  assert.match(description, /<strong>\+48pp<\/strong><span>Worthwhile listening gap<\/span>/);
 });
 
 test("analytics requires an explicit public-reader build flag and rejects ambiguous configuration", () => {
@@ -137,11 +183,12 @@ test("reader image adaptation preserves client directives, copy, links and dynam
 
 test("reader prefixes only local CSS URLs and preserves encoded/external assets", () => {
   const source = 'a{background:url("/figma/a.svg")}b{background:url(/annual-report-2026/b.webp)}c{background:url(https://example.com/c.svg)}d{background:url(data:image/png;base64,AA==)}';
-  const output = readerSource(source, "example.css");
+  const output = readerSource(source, "example.css", "/glintlabs");
   assert.match(output, /url\("\/glintlabs\/figma\/a\.svg"\)/);
   assert.match(output, /url\(\/glintlabs\/annual-report-2026\/b\.webp\)/);
   assert.match(output, /url\(https:\/\/example.com\/c\.svg\)/);
   assert.match(output, /url\(data:image\/png;base64,AA==\)/);
+  assert.equal(readerSource(source, "example.css", ""), source);
 });
 
 test("reader normalizes the hero transition pathname under the Pages prefix", () => {
