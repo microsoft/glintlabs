@@ -4648,8 +4648,8 @@
       "source": "src/report-system/report-renderer.module.css",
       "destination": "website/src/report-system/report-renderer.module.css",
       "sourceSha256": "2f87ac1839f8a7735beb5b2ead6e4fb33edff245d971bdab0ab6d39561c98668",
-      "destinationSha256": "e1de36356aaecb04b60419170713e198ec148f828df6f10f8be92fefe133c68c",
-      "intentionalDifference": "Adds exact current Studio text-callout styling while retaining production reader spacing and mobile metadata. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Native tables reuse the existing light-header reader treatment and chart-card light-blue outline with rounded corners. Header fills and row dividers reach the outline; text retains 24px padding, with an inset keyboard focus indicator."
+      "destinationSha256": "e6df58bbb2abc62b71f14307582c46dedbfe98a19c841284ac9e4b5eea975c6e",
+      "intentionalDifference": "Adds exact current Studio text-callout styling while retaining production reader spacing and mobile metadata. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Native tables reuse the existing light-header reader treatment and chart-card light-blue outline with rounded corners. Header fills and row dividers reach the outline; text retains 24px padding, with an inset keyboard focus indicator. Explicitly restores persistent underlines on report paragraph and list hyperlinks despite the site-wide anchor reset."
     },
     {
       "source": "src/report-system/report-renderer.tsx",
