@@ -496,6 +496,29 @@ try {
             heading.getBoundingClientRect().width !== heading.parentElement.getBoundingClientRect().width) {
           throw Error("Comparison heading must fill its container and wrap naturally");
         }
+        for (const layout of ["bars", "columns", "source-bars"]) {
+          const chart = document.createElement("figure");
+          chart.className = "figure";
+          chart.dataset.comparisonType = layout === "columns" ? "grouped-column-comparison" : "grouped-bar-comparison";
+          if (layout === "source-bars") chart.dataset.comparisonLayout = layout;
+          chart.innerHTML = '<ul class="legend"><li><i data-series="0"></i>Condition rated favorably</li><li><i data-series="1"></i>Condition rated neutrally/unfavorably</li></ul>';
+          fixture.append(chart);
+          const legend = chart.querySelector(".legend").getBoundingClientRect();
+          const items = [...chart.querySelectorAll("li")].map(item => item.getBoundingClientRect());
+          if (layout === "bars") {
+            for (const top of new Set(items.map(item => item.top))) {
+              const row = items.filter(item => item.top === top);
+              const left = Math.min(...row.map(item => item.left));
+              const right = Math.max(...row.map(item => item.right));
+              if (Math.abs((left + right) / 2 - (legend.left + legend.right) / 2) > 1 ||
+                  left < legend.left - 1 || right > legend.right + 1) {
+                throw Error("Horizontal comparison legend rows must stay centered without overflow");
+              }
+            }
+          } else if (Math.abs(items[0].left - legend.left) > 1) {
+            throw Error("Column and source-bar legend alignment must remain unchanged");
+          }
+        }
         const columns = document.createElement("figure");
         columns.className = "figure";
         columns.dataset.comparisonType = "grouped-column-comparison";
