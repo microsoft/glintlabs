@@ -145,6 +145,152 @@ Science-grounded interpretation with citations directly beneath it; (3) the 1
 through 8 comparison table with the count recommendation; (4) the component
 summary (one row per component: explained variance and top five items by
 magnitude, signed); (5) the provisional removal-review shortlist. Keep signed
+unit weights, the common 0-1 magnitude scale, explained variance, and
+exploratory limits explicit. Apply the chart semantics in
+`references/interactive-report-contract.md`.
+
+If inline images are unavailable, disclose that limitation and show a labeled
+text bar chart with signed values and a compact numeric table in the chat;
+do not silently substitute an HTML file or a link-only answer. Never claim a
+chart is displayed when only its file path was returned.
+
+Do not generate/open HTML, launch a browser, or package a share ZIP by default.
+Only produce those deliverables when the user explicitly requests them, using
+`--delivery report` and the existing report contract. This changes presentation,
+not fit/replay/interpret/share approval, SVD QA, privacy, or holdout requirements.
+
+## Required grounding
+
+Read this full entry and the colocated `references/README.md`,
+`references/modeling-workflow.md`, `references/interpretation.md`, and
+`references/interactive-report-contract.md`. Then load relevant shared
+`../../references/general/privacy-and-minimum-n.md` and interpretation guardrails.
+Reuse complete unchanged bodies; do not rely on stale installed copies.
+Use `../../references/design/glint-ui-system.md` before report/UI changes.
+
+## Evidence-led decision guardrail
+
+Every decision in this skill must be evidence-led: use inspected data and
+diagnostics, the user's confirmed objective and constraints, and applicable
+safety requirements. Never substitute habit, convenience, arbitrary defaults,
+or an unexplained recommendation for evidence. This includes component count,
+scaling, survey-item eligibility, development/reserve design, metrics, thresholds,
+and shortlist membership or ordering.
+
+If evidence or context is insufficient, ask the user for the missing information
+and explain which decision it would resolve. When data cannot determine a
+business trade-off, ask for the user's utility criterion rather than inventing
+one. User approval permits execution; it does not establish analytical quality.
+Privacy, consent, supported-engine limits, and holdout integrity remain mandatory.
+
+Make decisions and deferrals explicit in the conversation: state the observed evidence,
+what was chosen or left undecided, why, and the next information/check needed.
+Missing context is not a negative finding. Do not hide a blocked decision behind
+"No supported candidates identified"; ask for the specific context and explain
+how to provide it, preserving provisional pair-level leads when supported.
+
+Before selecting the number of SVD components, default to a comparison of counts
+**1 through 8**, including demos. This is a comparison range, not a selected rank.
+An explicit request for this skill authorizes this comparison as part of the
+default bounded run. Present a clean table with cumulative variance explained,
+marginal variance gain, reconstruction MSE/RMSE, their units/evaluation scope,
+and trade-offs. Always follow it with an evidence-based recommendation when the
+confirmed objective supports one, or concrete conditional guidance when it does
+not. The recommended (or user-named) count is the count charted in the Item
+weights by component chart. Do not leave the user with unexplained metrics or an
+unsupported "best" count.
+Follow the component-choice workflow in the linked modeling reference. Reuse
+comparable verified runs. Mark unavailable metrics **Not computed** and
+unsupported counts **Not feasible**, explaining why. Respect an explicitly
+narrower user scope.
+Never silently choose three, five, or another count, change a confirmed count,
+fabricate metrics, or run an automatic search to fill the table. Preserve the
+same guardrail in demos.
+
+## Mandatory Knowledge Vault guardrail
+
+Before offering SVD interpretation or experiment guidance, consult the colocated
+`../people-science-knowledge-vault/SKILL.md` and follow
+`references/interpretation.md`. This is mandatory for
+SVD, demos, follow-up questions and proactive comparison proposals; do not
+wait for the user to request research. Reuse complete, applicable same-revision
+guidance and reviewed source bodies still available in context.
+
+Automatically consult the Knowledge Vault as part of interpreting each
+QA-eligible SVD result; do not make this a separate opt-in or wait for the user
+to ask for insights. Follow the automatic retrieval steps in
+`references/interpretation.md`: use the same-revision vault to select and read
+up to three directly relevant eligible public source bodies. The user's request
+for this analysis authorizes these bounded read-only source lookups; do not ask
+for a separate source-reading approval. This overrides only the vault's optional
+deeper-reading prompt for this skill, not its evidence, privacy, or source rules.
+Reuse applicable reviewed bodies instead of repeatedly retrieving them.
+
+Ground People Science claims in retrieved eligible sources and cite them beside
+the claims they support. Separate observed diagnostics, published guidance,
+hypotheses and technical proposals. Describe supported advice as
+**People Science-grounded**, not **People Science-approved**: vault consultation
+does not establish formal human approval or model validity.
+Connect the guidance to the actual component patterns, question-content
+distinctions, and removal-review uncertainty. Explain a useful implication or
+next check; do not substitute a generic research summary for interpretation.
+
+If required references or sources are unavailable, or no applicable evidence is
+found, disclose the gap and withhold research-dependent advice. Verified numeric
+facts may still be explained as data-only, not People Science-grounded. Ask for
+missing context when it would change the advice; never fabricate citations or
+force an irrelevant source. Vault consultation does not authorize fitting or
+override evidence-led choices, confirmed constraints or holdout integrity.
+A missing vault source never blocks the Item weights by component chart; mark
+the interpretation unavailable beneath it instead.
+
+## Collaborate proactively; execute only by instruction
+
+Propose specific SVD rank, scaling, or item-set comparisons based on inspected
+diagnostics and explain what
+each experiment would test, its trade-off, and what would change your conclusion.
+Ask the scientist which they want to try and what they would add, including
+question-level context, constraints, or alternative hypotheses. Do not passively
+wait for them to name every check.
+
+Beyond the default bounded run, never run additional comparisons unless the user
+instructs you to. A discussion of a budget/comparison range is not permission to
+execute new fits. Record explicit approval for the exact source-bound experiment
+and its actions. Changing a survey item, source, component count, scaling, or
+development/reserve design requires renewed approval. No automatically expanded
+comparison or installed frameworks. Explicit approval may cover one bounded
+batch; it does not cover future batches. Every approved fit at a new count
+re-renders the Item weights by component chart at that count.
+
+Follow the mandatory Knowledge Vault guardrail for these discussions. When a
+retrieved original source supports a useful discriminating question, proactively
+ask for specific company information absent from Glint: for example, whether a
+dated program rollout or organization change affected the relevant population.
+Do not assume it happened or present generic advice as research-backed. Ask one
+focused question at a time; retain declined/unavailable information. Company
+context is user-reported unless verified and is not automatically an SVD input.
+
+## Intake and supported scope
+
+Clarify the structural or survey-shortening decision, eligible numeric questions
+and response scales, respondent/group identity, repeated cycles, missing values,
+reconstruction/stability objective, protected questions, benchmark/trend and topic
+coverage constraints, company context, and compute limits. Reuse answers
+already given. Do not invoke the basic skill's fixed five-analysis intake.
+Keep intake short: ask only what blocks the default bounded run, and defer the
+rest (protected questions, benchmarks, company context) until after the chart is
+delivered.
+Record the confirmed survey name and, when available, its invitation count and
+respondent ID column in the optional config `survey` metadata. Missing invitation
+coverage does not block analysis: show response rate as unavailable, never infer
+it from the export's respondent count.
+Ask whether to execute locally or generate clean code/notebook guidance.
+If demo data is requested, use only the registered Analyze Survey workbook and
+confirm eligible engagement/survey cycles and numeric items before execution.
+
+The only supported analysis is numeric-item centered SVD: exploratory PCA-style
+decomposition, not confirmatory factor analysis. Compare approved component
+counts using explained variance, reconstruction error, content coverage, and
 available stability evidence. There is no outcome target or method-selection intake.
 
 Exclude individual attrition prediction, employee risk rankings, causal
@@ -202,3 +348,4 @@ End an experiment discussion with concrete next choices and an invitation for
 the scientist's ideas or relevant data when that could change the next step.
 Do not repeatedly ask for unavailable inputs or execute the proposed experiment
 until instructed. No production promotion or PR merge is implicit.
+The previous commit dropped the middle of the file (Required grounding through Intake). This restores the complete updated SKILL.md so staging matches production PR microsoft/glintlabs#108.
