@@ -186,7 +186,7 @@ test("Home and Reports consume the validated catalog, with Home limited to featu
   assert.match(reports, /<ReportsCatalog reports=\{reports\} \/>/);
 });
 
-test("Home keeps exactly the three P0s featured while P1s appear only in Reports", async () => {
+test("Home features only selected reports while managers and P1s remain in Reports", async () => {
   const rootDirectory = await mkdtemp(path.join(os.tmpdir(), "glint-p0-featured-"));
   try {
     const catalog = await loadReportCatalog({ rootDirectory });
@@ -194,7 +194,6 @@ test("Home keeps exactly the three P0s featured while P1s appear only in Reports
     assert.deepEqual(featured.map(report => report.href), [
       "/reports/tracking-the-rise-of-perceived-ai-value-at-work",
       "/reports/fighting-ai-slop-with-meta-cognition-around-ai",
-      "/reports/empowering-managers-for-an-ai-first-future",
     ]);
     const may = catalog.filter(report => report.href === "/reports/the-human-conditions-behind-ai-value-at-work");
     assert.equal(may.length, 1);
@@ -205,7 +204,7 @@ test("Home keeps exactly the three P0s featured while P1s appear only in Reports
     const march = catalog.filter(report => report.href === "/reports/evolving-transformational-leadership-in-the-age-of-ai");
     assert.equal(march.length, 1);
     assert.equal(march[0].featured, false);
-    for (const slug of ["designing-ai-feedback-systems-by-industry", "reframing-ai-friction-as-a-mastery-challenge-to-drive-impact"]) {
+    for (const slug of ["empowering-managers-for-an-ai-first-future", "designing-ai-feedback-systems-by-industry", "reframing-ai-friction-as-a-mastery-challenge-to-drive-impact"]) {
       const matches = catalog.filter(report => report.href === `/reports/${slug}`);
       assert.equal(matches.length, 1);
       assert.equal(matches[0].featured, false);
