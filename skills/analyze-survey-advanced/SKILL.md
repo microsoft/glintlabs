@@ -138,16 +138,17 @@ they are supporting artifacts, not a required user-facing report.
 
 Render charts directly in the conversation from inspected aggregate diagnostics
 using the host's inline plotting/image support. Do not invent chart data, use
-generative images, or read employee rows merely to draw a chart. For SVD, deliver
-in this order: (1) the Item weights by component chart at the selected count,
-formatted as specified in "Primary deliverable"; (2) concise People
-Science-grounded interpretation with citations directly beneath it; (3) the 1
-through 8 comparison table with the count recommendation; (4) the component
-summary (one row per component: explained variance and top five items by
-magnitude, signed); (5) the provisional removal-review shortlist. Keep signed
-unit weights, the common 0-1 magnitude scale, explained variance, and
-exploratory limits explicit. Apply the chart semantics in
-`references/interactive-report-contract.md`.
+generative images, or read employee rows merely to draw a chart. For SVD, show
+the item-weight chart followed immediately by concise People Science-grounded
+interpretation with citations, then the component summary and provisional
+removal-review shortlist. The item-weight chart is the Item weights by component
+chart at the selected count, formatted as specified in "Primary deliverable",
+and always comes first. Place the 1 through 8 comparison table with the count
+recommendation after the interpretation and before the component summary (one
+row per component: explained variance and top five items by magnitude, signed).
+Keep signed unit weights, the common 0-1 magnitude
+scale, explained variance, and exploratory limits explicit. Apply the chart
+semantics in `references/interactive-report-contract.md`.
 
 If inline images are unavailable, disclose that limitation and show a labeled
 text bar chart with signed values and a compact numeric table in the chat;
@@ -253,9 +254,10 @@ Ask the scientist which they want to try and what they would add, including
 question-level context, constraints, or alternative hypotheses. Do not passively
 wait for them to name every check.
 
-Beyond the default bounded run, never run additional comparisons unless the user
-instructs you to. A discussion of a budget/comparison range is not permission to
-execute new fits. Record explicit approval for the exact source-bound experiment
+Never run additional comparisons unless the user instructs you to. The default
+bounded run defined in "Primary deliverable" is the only exception. A discussion
+of a budget/comparison range is not permission to execute new fits. Record
+explicit approval for the exact source-bound experiment
 and its actions. Changing a survey item, source, component count, scaling, or
 development/reserve design requires renewed approval. No automatically expanded
 comparison or installed frameworks. Explicit approval may cover one bounded
