@@ -348,4 +348,3 @@ End an experiment discussion with concrete next choices and an invitation for
 the scientist's ideas or relevant data when that could change the next step.
 Do not repeatedly ask for unavailable inputs or execute the proposed experiment
 until instructed. No production promotion or PR merge is implicit.
-The previous commit dropped the middle of the file (Required grounding through Intake). This restores the complete updated SKILL.md so staging matches production PR microsoft/glintlabs#108.
