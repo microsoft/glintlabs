@@ -95,16 +95,19 @@ bar-height scale, 100% label clearance, and compact horizontal mobile layout.
 Text callouts match the production Annual Report's 550 font weight, including
 imported bold runs within the callout; ordinary paragraph emphasis is unchanged.
 
-The November 30 report package is authorized for the private staging site only,
+The November 30 report package was initially authorized for private staging,
 pending Megan's review. It uses the latest supplied Word document plus her four
 screenshots for the two charts, manager-activity table, and AI-listening callout.
 All 46 imported Word text blocks and all three source hyperlinks are preserved.
 The "2 actions" chart value uses 80.5% from the Word prose, displayed as 81% in
 Megan's screenshot; the original embedded chart's 80% remains in `wordSource`.
 Other underlying chart precision is retained with whole-percent display labels.
-The package's local-website approval is permission to render this exact revision
-on staging, not Megan's editorial approval or permission to publish production.
-Do not promote this report until the maintainer supplies Megan's approval.
+The package's local-website approval verifies the exact revision and is not a
+substitute for editorial approval. On November 30, 2026, the maintainer confirmed
+Megan's approval of the final staging report and authorized production promotion.
+The approved presentation includes the original AI callout wording joined into
+one paragraph, visible source-link underlines, report-detail badges, the
+checked-tiles catalog illustration, and a centered listening-experience legend.
 Original Word documents, screenshots, and private working drafts are not tracked.
 The deployment also restores the repository-aware Pages base path removed by
 the release-98 rollback: private staging uses its assigned domain root, while
