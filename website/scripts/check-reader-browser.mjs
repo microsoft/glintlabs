@@ -462,8 +462,17 @@ try {
         fixture.append(callout);
         const paragraph = document.createElement("p");
         paragraph.className = "paragraph";
-        paragraph.innerHTML = '<strong>Original paragraph emphasis</strong>';
+        paragraph.innerHTML = '<strong>Original paragraph emphasis</strong> <a href="https://example.com/report">Related report</a>';
         fixture.append(paragraph);
+        const list = document.createElement("ul");
+        list.className = "list";
+        list.innerHTML = '<li class="listItem"><a href="https://example.com/report">Related report</a></li>';
+        fixture.append(list);
+        for (const link of [paragraph.querySelector("a"), list.querySelector("a")]) {
+          if (!getComputedStyle(link).textDecorationLine.includes("underline")) {
+            throw Error("Report paragraph and list links must remain visibly underlined despite the global reset");
+          }
+        }
         if (getComputedStyle(callout).fontWeight !== "550" ||
             getComputedStyle(callout.querySelector("strong")).fontWeight !== "550" ||
             getComputedStyle(paragraph.querySelector("strong")).fontWeight !== "700") {

@@ -934,6 +934,7 @@
 .listItem a {
   color: inherit;
   font-weight: 600;
+  text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
