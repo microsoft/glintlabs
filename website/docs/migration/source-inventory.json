@@ -4368,8 +4368,8 @@
       "source": "src/launch-reports/reports.test.ts",
       "destination": "website/src/launch-reports/reports.test.ts",
       "sourceSha256": "6dfc354d95b1d7d670f1e42a312a856670a83f2deb9e993b6574f3e2cfbc4de6",
-      "destinationSha256": "18b46e7e52129b42af3888e73a56ae0f5fea43183ef376dff9542addb0189631",
-      "intentionalDifference": "Retains original fidelity checks and the April year correction. Adds independently verified P1 text/image evidence, Reports-only placement, selected illustrations, source links, ordered findings, spanning italics, unchanged P0 formatting, May's author-confirmed citation correction, colon-free brief labels, October's approved title and March's complete original table and malformed editorial-marker normalization. Original Word evidence is retained."
+      "destinationSha256": "0a8aec6b857c35f5dc99c15b88c054f07c721b22c810e17e35bf31c02080f02e",
+      "intentionalDifference": "Retains original fidelity checks and the April year correction. Adds independently verified P1 text/image evidence, Reports-only placement, selected illustrations, source links, ordered findings, spanning italics, unchanged P0 formatting, May's author-confirmed citation correction, colon-free brief labels, October's approved title and March's complete original table and malformed editorial-marker normalization. Verifies the November 30 removal of Home featuring from Empowering managers while retaining the complete report. Original Word evidence is retained."
     },
     {
       "source": "src/launch-reports/reports.ts",
@@ -4382,8 +4382,8 @@
       "source": "src/launch-reports/source-data.ts",
       "destination": "website/src/launch-reports/source-data.ts",
       "sourceSha256": "e95299b9f2dc4e882602c9e57c27fca3522b91675b853cc3c2c1bd036184fdc5",
-      "destinationSha256": "3fb7c2fa62eaf68f8aa75c5593bfb85d29ef028acf73e0b5d2390328f762eed0",
-      "intentionalDifference": "Adds source-mapped manifests and evidence for all five P1 reports with featured false, retaining P0 featured true flags. All five previously published source records remain unchanged when March, January and December are added."
+      "destinationSha256": "acdc7a8ddc9ac80b1f2d9e4a5b1f6bb6cd920e17c7b42cfdc171f8844e724121",
+      "intentionalDifference": "Adds source-mapped manifests and evidence for all five P1 reports with featured false. The November 30 update removes Home featuring from Empowering managers for an AI-first future while preserving its Reports visibility and original content. All five previously published source records remain unchanged when March, January and December are added."
     },
     {
       "source": "src/launch-reports/word-format.ts",

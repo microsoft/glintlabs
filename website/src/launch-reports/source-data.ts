@@ -3,7 +3,7 @@ export const launchReportSources = [
   {
     "slug": "empowering-managers-for-an-ai-first-future",
     "privatePreview": false,
-    "featured": true,
+    "featured": false,
     "manifest": {
       "schemaVersion": "0.1.0",
       "source": {

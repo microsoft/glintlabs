@@ -157,8 +157,9 @@ The exact source revision and current validation supersede historical handoff
 commits/test counts and obsolete UI instructions. Do not revert the current
 experience to match older registers.
 
-All three direct launch reports remain in Reports and are explicitly featured
-on Home in the current source baseline, using the existing Blue illustrations.
+All direct launch reports remain in Reports, using the existing Blue illustrations.
+The November 30 featured-report update removes "Empowering managers for an
+AI-first future" from Home only; its Reports card and full report remain available.
 This does not change other reports' Reports-by-default behavior: featuring a
 Studio publication still requires its separate catalog option and approval.
 November's text and images are explicitly cleared for public repository use;

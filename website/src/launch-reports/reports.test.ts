@@ -23,7 +23,6 @@ const may = allReports.find(report => report.slug === "the-human-conditions-behi
 const october = allReports.find(report => report.slug === "amplifying-clarity-and-impact-of-ai-agents-by-aligning-on-desired-outcomes")!;
 const march = allReports.find(report => report.slug === "evolving-transformational-leadership-in-the-age-of-ai")!;
 const p0Slugs = new Set([
-  "empowering-managers-for-an-ai-first-future",
   "fighting-ai-slop-with-meta-cognition-around-ai",
   "tracking-the-rise-of-perceived-ai-value-at-work",
 ]);
