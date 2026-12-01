@@ -4368,8 +4368,8 @@
       "source": "src/launch-reports/reports.test.ts",
       "destination": "website/src/launch-reports/reports.test.ts",
       "sourceSha256": "6dfc354d95b1d7d670f1e42a312a856670a83f2deb9e993b6574f3e2cfbc4de6",
-      "destinationSha256": "18b46e7e52129b42af3888e73a56ae0f5fea43183ef376dff9542addb0189631",
-      "intentionalDifference": "Retains original fidelity checks and the April year correction. Adds independently verified P1 text/image evidence, Reports-only placement, selected illustrations, source links, ordered findings, spanning italics, unchanged P0 formatting, May's author-confirmed citation correction, colon-free brief labels, October's approved title and March's complete original table and malformed editorial-marker normalization. Original Word evidence is retained."
+      "destinationSha256": "0a8aec6b857c35f5dc99c15b88c054f07c721b22c810e17e35bf31c02080f02e",
+      "intentionalDifference": "Retains original fidelity checks and the April year correction. Adds independently verified P1 text/image evidence, Reports-only placement, selected illustrations, source links, ordered findings, spanning italics, unchanged P0 formatting, May's author-confirmed citation correction, colon-free brief labels, October's approved title and March's complete original table and malformed editorial-marker normalization. Verifies the November 30 removal of Home featuring from Empowering managers while retaining the complete report. Original Word evidence is retained."
     },
     {
       "source": "src/launch-reports/reports.ts",
@@ -4382,8 +4382,8 @@
       "source": "src/launch-reports/source-data.ts",
       "destination": "website/src/launch-reports/source-data.ts",
       "sourceSha256": "e95299b9f2dc4e882602c9e57c27fca3522b91675b853cc3c2c1bd036184fdc5",
-      "destinationSha256": "3fb7c2fa62eaf68f8aa75c5593bfb85d29ef028acf73e0b5d2390328f762eed0",
-      "intentionalDifference": "Adds source-mapped manifests and evidence for all five P1 reports with featured false, retaining P0 featured true flags. All five previously published source records remain unchanged when March, January and December are added."
+      "destinationSha256": "acdc7a8ddc9ac80b1f2d9e4a5b1f6bb6cd920e17c7b42cfdc171f8844e724121",
+      "intentionalDifference": "Adds source-mapped manifests and evidence for all five P1 reports with featured false. The November 30 update removes Home featuring from Empowering managers for an AI-first future while preserving its Reports visibility and original content. All five previously published source records remain unchanged when March, January and December are added."
     },
     {
       "source": "src/launch-reports/word-format.ts",
@@ -4396,14 +4396,14 @@
       "source": "src/manifest/report-manifest.test.ts",
       "destination": "website/src/manifest/report-manifest.test.ts",
       "sourceSha256": "0f824e59dcf170775a59e5fc65fb513b22541a12cf167a5252fded4a3b8bdffb",
-      "destinationSha256": "7e3f342b84aa6b9e11c3f3005b743fbaeb826f18a70dd30a388a1b8c332cc766",
+      "destinationSha256": "19de6c3c6f510c1148c65fa13a0f2c0d0fb97e86360a1c0d6e8d808d87e40c7e",
       "intentionalDifference": "Current Studio compatibility regression coverage, including supported chart schema, approved Pages export, literal data/source integrity, public release receipt, and homepage placement. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Verifies that reader parsing retains saved header focal points and hidden chart legends."
     },
     {
       "source": "src/manifest/report-manifest.ts",
       "destination": "website/src/manifest/report-manifest.ts",
       "sourceSha256": "b2de33d8ef120eba6b16988efd7b016c1bfac402d8a7918676791e21363c25fd",
-      "destinationSha256": "c95f83cd25ed4fd7729b833d36c22a150984f5a9fc66d03058477c865abef9ee",
+      "destinationSha256": "d9eca98705ca9a894e7a242d129b67a16d22846160f7924cf37d4eac75355131",
       "intentionalDifference": "Exact current standalone Studio public-format schema/model/rendering dependency port from verified staging 7d5d27a98a206421133010df117204a810353092; historical migration source provenance is unchanged. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Retains the optional default-visible chart legend setting from Studio."
     },
     {
@@ -4508,7 +4508,7 @@
       "source": "src/project/report-reading-time.ts",
       "destination": "website/src/project/report-reading-time.ts",
       "sourceSha256": "62c1ab4e14b6e3333dd45a1985cda9d86b98e5b26546a23dcf2ecfc43a8fc963",
-      "destinationSha256": "f8ebd06338318479f003a22a213f58dae9ec5dd7077d1b54c420a0a49b894ffd",
+      "destinationSha256": "a9b51266a04c209e2d11519637a7da713a0b9ee3e9b09204954c9a4866300add",
       "intentionalDifference": "Exact current standalone Studio public-format schema/model/rendering dependency port from verified staging 7d5d27a98a206421133010df117204a810353092; historical migration source provenance is unchanged. November reader compatibility: reading time follows displayed chart copy and hidden table titles at the unchanged 200wpm rate; registers focused boundary tests."
     },
     {
@@ -4585,8 +4585,8 @@
       "source": "src/publishing/publication-preview.test.ts",
       "destination": "website/src/publishing/publication-preview.test.ts",
       "sourceSha256": "3ae9fc599384ac299041054983d66ea3bec75c61d778e6cc8d079efc79b37f11",
-      "destinationSha256": "33ef2a231b4a38e3469ed79e9a368b5f966199c5a213209138267f7cdca374f5",
-      "intentionalDifference": "Retains exact-revision approvals, staged-only rejection, declared-asset copying, tamper detection and corrected April feature order; requires all five P1 reports once each in Reports and never Home Featured. Current Studio compatibility regression coverage, including supported chart schema, approved Pages export, literal data/source integrity, public release receipt, and homepage placement."
+      "destinationSha256": "4804dff84d54a6145a3227a49f8d4d67d5aaf911fc17afb0b881787e2c56c13b",
+      "intentionalDifference": "Retains exact-revision approvals, staged-only rejection, declared-asset copying, tamper detection and corrected April feature order; requires the managers report and all five P1 reports once each in Reports and never Home Featured. Current Studio compatibility regression coverage, including supported chart schema, approved Pages export, literal data/source integrity, public release receipt, and homepage placement."
     },
     {
       "source": "src/publishing/publication-preview.ts",
@@ -4648,8 +4648,8 @@
       "source": "src/report-system/report-renderer.module.css",
       "destination": "website/src/report-system/report-renderer.module.css",
       "sourceSha256": "2f87ac1839f8a7735beb5b2ead6e4fb33edff245d971bdab0ab6d39561c98668",
-      "destinationSha256": "1f2a9158f5dcaf161b5231ad6342e049beba7aa46331cea517e2436271ea89ae",
-      "intentionalDifference": "Adds exact current Studio text-callout styling while retaining production reader spacing and mobile metadata. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Native tables reuse the existing light-header reader treatment and chart-card light-blue outline with rounded corners. Header fills and row dividers reach the outline; text retains 24px padding, with an inset keyboard focus indicator."
+      "destinationSha256": "e6df58bbb2abc62b71f14307582c46dedbfe98a19c841284ac9e4b5eea975c6e",
+      "intentionalDifference": "Adds exact current Studio text-callout styling while retaining production reader spacing and mobile metadata. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Native tables reuse the existing light-header reader treatment and chart-card light-blue outline with rounded corners. Header fills and row dividers reach the outline; text retains 24px padding, with an inset keyboard focus indicator. Explicitly restores persistent underlines on report paragraph and list hyperlinks despite the site-wide anchor reset."
     },
     {
       "source": "src/report-system/report-renderer.tsx",

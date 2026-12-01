@@ -50,4 +50,22 @@ test("imported chart axes count but a hidden native-table title does not", () =>
   const table = reportBlockSchema.parse({ ...chart, tablePresentation: { headerRow: true, showTitle: false, tone: "blue" },
     data: { ...(chart.type === "data-visual-source" ? chart.data : {}), title: "hidden ".repeat(240) } });
   assert.equal(estimateReportReadingTime({ blocks: [body, table] }), 1);
+  const withNote = reportBlockSchema.parse({ ...table,
+    tablePresentation: { headerRow: true, showTitle: false, tone: "blue", note: "context ".repeat(40) } });
+  assert.equal(estimateReportReadingTime({ blocks: [body, withNote] }), 2);
+});
+
+test("comparison supporting labels count only for current categories", () => {
+  const chart = reportBlockSchema.parse({
+    id: "chart", type: "grouped-column-comparison", source, title: "Chart", subtitle: "Context",
+    sourceNote: "Citation", series: ["Favorable"],
+    groups: [{ id: "first", label: "First", values: [50] }],
+    presentation: { title: "Chart", sourceNote: "", categoryNotes: { first: "sample ".repeat(16) } },
+  });
+  const paragraph: ReportBlock = { ...body, text: "word ".repeat(190) };
+  assert.equal(estimateReportReadingTime({ blocks: [paragraph, chart] }), 2);
+  const removed = reportBlockSchema.parse({ ...chart, presentation: {
+    title: "Chart", sourceNote: "", categoryNotes: { removed: "sample ".repeat(16) },
+  } });
+  assert.equal(estimateReportReadingTime({ blocks: [paragraph, removed] }), 1);
 });

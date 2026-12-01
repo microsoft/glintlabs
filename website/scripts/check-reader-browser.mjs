@@ -7,10 +7,12 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getLaunchReports } from "../src/launch-reports/reports.ts";
+import { fitTableHeadings } from "../src/report-system/fit-table-headings.ts";
+import { readerBasePath } from "./pages-config.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const origin = "http://127.0.0.1:3011";
-const prefix = "/glintlabs";
+const origin = `http://127.0.0.1:${process.env.PORT ?? 3011}`;
+const prefix = readerBasePath();
 const reports = getLaunchReports({ includePrivatePreview: false });
 const routes = [
   "/", "/reports", "/tools", "/about", "/annual-report-2026", "/tools/analyze-survey",
@@ -111,7 +113,7 @@ try {
   preview.stdout.on("data", (chunk) => {
     if (chunk.toString().includes("Pages preview:")) listening = true;
   });
-  await waitFor(() => listening, "Cannot start the reader preview; port 3011 must be free.");
+  await waitFor(() => listening, `Cannot start the reader preview; ${origin} must be free.`);
   browser = start(chromePath, [
     "--headless=new", "--disable-gpu", "--disable-dev-shm-usage",
     "--no-first-run", "--no-default-browser-check", "--remote-debugging-port=0",
@@ -250,11 +252,11 @@ try {
             const card = headings[0].closest("article");
             const badge = card.querySelector('[class*="cardBadges"] [class*="badge"]');
             if (report.category === "research-drop" && (!badge?.querySelector('svg[aria-hidden="true"]') || badge.querySelector("img"))) throw Error("Research Drop retained a calendar icon");
-            const image = card.querySelector('img[src^="/glintlabs/figma/illustrations/blue/"]');
-            if (!image || image.getAttribute("src") !== "/glintlabs" + report.thumbnail.src || image.alt !== report.thumbnail.alt) throw Error("Wrong card illustration");
+            const image = card.querySelector('img[src^="${prefix}/figma/illustrations/blue/"]');
+            if (!image || image.getAttribute("src") !== "${prefix}" + report.thumbnail.src || image.alt !== report.thumbnail.alt) throw Error("Wrong card illustration");
             const rect = image.getBoundingClientRect();
             if (rect.width !== 128 || rect.height !== 128 || getComputedStyle(image).objectFit !== "contain") throw Error("Illustration crop changed");
-            if (new URL(card.querySelector("a").href).pathname.replace(/\\/$/, "") !== "/glintlabs" + report.href) throw Error("Card link escaped Pages prefix");
+            if (new URL(card.querySelector("a").href).pathname.replace(/\\/$/, "") !== "${prefix}" + report.href) throw Error("Card link escaped Pages prefix");
             const audit = await axe.run(card, {runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21aa"]}});
             if (audit.violations.length) throw Error(JSON.stringify(audit.violations));
           }
@@ -283,7 +285,7 @@ try {
             const rows = [...target.querySelectorAll("tbody tr")].map(row => [...row.cells].map(cell => cell.textContent));
             if (JSON.stringify(rows) !== JSON.stringify(table.rows) || target.querySelectorAll('th[scope="row"]').length !== table.rows.length) throw Error("Lost source table rows or row-header semantics");
           }
-          if (!document.querySelector('header img[src="/glintlabs' + report.hero + '"]')) throw Error("Original hero was replaced");
+          if (!document.querySelector('header img[src="${prefix}' + report.hero + '"]')) throw Error("Original hero was replaced");
           const normalize = text => text.replace(/\\s+/g, " ").trim();
           for (const block of report.textBlocks) {
             const target = document.getElementById("report-block-" + block.id);
@@ -437,6 +439,126 @@ try {
     }
   }
   const comparisonCss = await readFile(path.join(root, "src/visualization/comparison-charts.module.css"), "utf8");
+  const reportCss = await readFile(path.join(root, "src/report-system/report-renderer.module.css"), "utf8");
+  for (const width of [390, 1440]) {
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 1000, deviceScaleFactor: 1, mobile: false });
+    await evaluate(`(() => {
+      const fixture = document.createElement("section");
+      fixture.className = "report";
+      fixture.style.cssText = "width:min(100%,752px);position:relative";
+      const css = document.createElement("style");
+      css.textContent = ${JSON.stringify(`${reportCss}\n${comparisonCss}`)};
+      fixture.append(css);
+      fixture.insertAdjacentHTML("beforeend", '<div class="briefCard"><div class="reportBlock sectionStart"><h2 class="briefHeading">Research Drop in Brief</h2></div><ul><li>Synthetic summary</li></ul></div><figure class="figure"><figcaption class="heading"><h3>Employees who report manager follow-through find listening more worthwhile</h3></figcaption></figure><div class="reportTable"><h3 class="reportTableTitle">Manager activities</h3><figure class="reportTableCard"><table><caption class="visuallyHidden">Manager activities</caption><thead><tr><th>Activity</th><th>Gap</th></tr></thead><tbody><tr><td>Concrete change</td><td>+18pp</td></tr></tbody></table><figcaption><p><em>Illustrative comparison.</em></p><p>Source: Synthetic survey.</p></figcaption></figure></div>');
+      document.body.append(fixture);
+      fixture.insertAdjacentHTML("beforeend", '<div class="reportBlock sectionStart sectionSpacing"><h2>Next section</h2></div><div class="reportBlock sectionStart" role="separator"></div><div class="reportBlock"><h2>After divider</h2></div>');
+      try {
+        const brief = fixture.querySelector(".briefCard");
+        const inset = brief.querySelector("h2").getBoundingClientRect().top - brief.getBoundingClientRect().top;
+        if (inset > 40) throw Error("Brief card inherited excessive section spacing: " + inset);
+        const callout = document.createElement("p");
+        callout.className = "textCallout";
+        callout.innerHTML = 'Callout with <strong>imported bold text</strong>.';
+        fixture.append(callout);
+        const paragraph = document.createElement("p");
+        paragraph.className = "paragraph";
+        paragraph.innerHTML = '<strong>Original paragraph emphasis</strong> <a href="https://example.com/report">Related report</a>';
+        fixture.append(paragraph);
+        const list = document.createElement("ul");
+        list.className = "list";
+        list.innerHTML = '<li class="listItem"><a href="https://example.com/report">Related report</a></li>';
+        fixture.append(list);
+        for (const link of [paragraph.querySelector("a"), list.querySelector("a")]) {
+          if (!getComputedStyle(link).textDecorationLine.includes("underline")) {
+            throw Error("Report paragraph and list links must remain visibly underlined despite the global reset");
+          }
+        }
+        if (getComputedStyle(callout).fontWeight !== "550" ||
+            getComputedStyle(callout.querySelector("strong")).fontWeight !== "550" ||
+            getComputedStyle(paragraph.querySelector("strong")).fontWeight !== "700") {
+          throw Error("Callouts must match production weight without altering ordinary bold paragraphs");
+        }
+        for (const selector of [".sectionSpacing", '[role="separator"]']) {
+          const spacing = getComputedStyle(fixture.querySelector(selector));
+          if (spacing.paddingTop !== "56px" || spacing.marginTop !== "56px") {
+            throw Error("Section/divider spacing must leave more room above the next section");
+          }
+        }
+        const sizing = document.createElement("div");
+        sizing.className = "reportTable";
+        sizing.innerHTML = '<div class="accessibleDataScroller"><table><thead><tr><th>Manager activity</th><th>Favorability gap (percentage points)</th></tr></thead><tbody><tr><th>Made a concrete change to how the team works based on feedback</th><td>+18pp</td></tr></tbody></table></div>';
+        fixture.append(sizing);
+        const scroller = sizing.firstElementChild;
+        (${fitTableHeadings.toString()})(scroller);
+        const headingLines = [...sizing.querySelectorAll("thead th")].map(cell => {
+          const range = document.createRange();
+          range.selectNodeContents(cell);
+          return new Set([...range.getClientRects()].map(rect => Math.round(rect.top))).size;
+        });
+        if ((${width} > 752 && headingLines.some(lines => lines !== 1)) ||
+            (${width} < 752 && !headingLines.some(lines => lines > 1)) ||
+            sizing.querySelector("table").getBoundingClientRect().width > scroller.clientWidth + 1) {
+          throw Error("Table headers must stay on one line when they fit and wrap without overflow when narrow");
+        }
+        const heading = fixture.querySelector(".heading h3");
+        if (getComputedStyle(heading).textWrap === "balance" ||
+            heading.getBoundingClientRect().width !== heading.parentElement.getBoundingClientRect().width) {
+          throw Error("Comparison heading must fill its container and wrap naturally");
+        }
+        for (const layout of ["bars", "columns", "source-bars"]) {
+          const chart = document.createElement("figure");
+          chart.className = "figure";
+          chart.dataset.comparisonType = layout === "columns" ? "grouped-column-comparison" : "grouped-bar-comparison";
+          if (layout === "source-bars") chart.dataset.comparisonLayout = layout;
+          chart.innerHTML = '<ul class="legend"><li><i data-series="0"></i>Condition rated favorably</li><li><i data-series="1"></i>Condition rated neutrally/unfavorably</li></ul>';
+          fixture.append(chart);
+          const legend = chart.querySelector(".legend").getBoundingClientRect();
+          const items = [...chart.querySelectorAll("li")].map(item => item.getBoundingClientRect());
+          if (layout === "bars") {
+            for (const top of new Set(items.map(item => item.top))) {
+              const row = items.filter(item => item.top === top);
+              const left = Math.min(...row.map(item => item.left));
+              const right = Math.max(...row.map(item => item.right));
+              if (Math.abs((left + right) / 2 - (legend.left + legend.right) / 2) > 1 ||
+                  left < legend.left - 1 || right > legend.right + 1) {
+                throw Error("Horizontal comparison legend rows must stay centered without overflow");
+              }
+            }
+          } else if (Math.abs(items[0].left - legend.left) > 1) {
+            throw Error("Column and source-bar legend alignment must remain unchanged");
+          }
+        }
+        const columns = document.createElement("figure");
+        columns.className = "figure";
+        columns.dataset.comparisonType = "grouped-column-comparison";
+        columns.innerHTML = '<figcaption class="heading"><h3>Column spacing</h3></figcaption><div class="groups" data-single-series><section class="group"><div class="plot"><div class="columns"><div class="mark" style="--comparison-value:50%"><i></i><strong>50%</strong></div></div></div><h4>First</h4></section><section class="group"><div class="plot"><div class="columns"><div class="mark" style="--comparison-value:100%"><i></i><strong>100%</strong></div></div></div><h4>Second</h4></section></div>';
+        fixture.append(columns);
+        const mark = columns.querySelector(".mark");
+        if (${width} > 752) {
+          const label = columns.querySelectorAll(".mark strong")[1];
+          if (getComputedStyle(mark).paddingTop !== "24px" ||
+              Math.abs(mark.querySelector("i").getBoundingClientRect().height - 91.5) > 1 ||
+              label.getBoundingClientRect().top < columns.querySelector("h3").getBoundingClientRect().bottom + 24) {
+            throw Error("Column headroom must tighten without changing bar scale or overlapping 100% labels");
+          }
+        } else if (getComputedStyle(mark).paddingTop !== "0px" || mark.getBoundingClientRect().height !== 24) {
+          throw Error("Compact mobile columns must retain the existing horizontal bar layout");
+        }
+        const table = fixture.querySelector(".reportTable");
+        const title = table.querySelector(".reportTableTitle");
+        const card = table.querySelector(".reportTableCard");
+        const caption = getComputedStyle(title);
+        if (Math.abs(card.getBoundingClientRect().top - title.getBoundingClientRect().bottom - 14) > 1 ||
+            getComputedStyle(card).borderTopWidth !== "1px" ||
+            caption.backgroundColor === getComputedStyle(table.querySelector("th")).backgroundColor ||
+            caption.fontSize !== "24px" || caption.lineHeight !== "32px" ||
+            getComputedStyle(table.querySelector("em")).fontStyle !== "italic" ||
+            getComputedStyle(table.querySelector("figcaption p:last-child")).fontStyle !== "normal") {
+          throw Error("Native table title, note, and source treatment regressed");
+        }
+      } finally { fixture.remove(); }
+    })()`);
+  }
   const seriesPatterns = [];
   for (const palette of ["brand", "blue", "teal"]) for (const mode of ["none", "active"]) {
     await send("Emulation.setEmulatedMedia", { features: [{ name: "forced-colors", value: mode }] });
