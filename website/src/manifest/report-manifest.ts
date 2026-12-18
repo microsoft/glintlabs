@@ -227,6 +227,7 @@ const imagePresentationSchema = z.object({
   crop: z.enum(["original", "landscape", "editorial"]),
   focalPointX: percentageSchema,
   focalPointY: percentageSchema,
+  brightness: z.number().min(0.5).max(1.5).optional(),
 });
 
 export const reportBlockSchema = z.discriminatedUnion("type", [
@@ -323,11 +324,36 @@ export const reportBlockSchema = z.discriminatedUnion("type", [
       showTitle: z.boolean(),
       tone: z.enum(["blue", "neutral"]),
       note: z.string().max(2000).optional(),
+      columnGroups: z.array(z.object({
+        label: z.string().trim().min(1),
+        span: z.number().int().positive(),
+      })).min(1).optional(),
+      highlightedCells: z.array(z.object({
+        rowId: z.string().min(1),
+        column: z.number().int().nonnegative(),
+      })).optional(),
     }).optional(),
   }).refine(block => !block.tablePresentation || (
     block.data.rows.every(row => row.cells.length === block.data.columns.length) &&
     new Set(block.data.rows.map(row => row.id)).size === block.data.rows.length
-  ), { message: "Every table row must match its columns and have a unique identifier." }),
+  ), { message: "Every table row must match its columns and have a unique identifier." })
+    .refine(block => {
+      const groups = block.tablePresentation?.columnGroups;
+      if (!groups) return true;
+      if (!block.tablePresentation?.headerRow) return false;
+      let start = 0;
+      for (const group of groups) {
+        const columns = block.data.columns.slice(start, start + group.span);
+        if (columns.length !== group.span || !columns.every(column => group.span === 1
+          ? column === group.label
+          : column.startsWith(`${group.label}: `) && column.length > group.label.length + 2)) return false;
+        start += group.span;
+      }
+      return start === block.data.columns.length;
+    }, { message: "Table heading groups must cover every column and preserve its label." })
+    .refine(block => !block.tablePresentation?.highlightedCells?.some(cell =>
+      cell.column >= block.data.columns.length || !block.data.rows.some(row => row.id === cell.rowId)),
+    { message: "Highlighted table cells must exist in the table." }),
   baseBlockSchema.extend({
     type: z.literal("visual-placeholder"),
     description: z.string().min(1),

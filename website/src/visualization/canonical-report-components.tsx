@@ -1,4 +1,5 @@
 import { ArrowRight20Regular, ChevronDown16Regular } from "@fluentui/react-icons";
+import type { ReactNode } from "react";
 
 import type { CanonicalVisualBlock } from "./canonical-report-blocks";
 import { PercentageRingGroup } from "./percentage-ring-group";
@@ -542,10 +543,12 @@ export function CanonicalReportComponent({
   block,
   expandSupportingBullets,
   editingOrder,
+  footer,
 }: {
   block: CanonicalVisualBlock;
   expandSupportingBullets?: boolean;
   editingOrder?: string[];
+  footer?: ReactNode;
 }) {
   const reconstructionNotice = "Reconstructed from printed values in an image and reviewed in Studio.";
   const sourceCitation = (note: string) => note.split(/\r?\n/).filter(line => line.trim() !== reconstructionNotice).join("\n");
@@ -607,7 +610,7 @@ export function CanonicalReportComponent({
         ? <GroupedColumnComparison block={block} /> : <ComparisonChart block={block} />;
     case "grouped-bar-comparison":
     case "comparison-panel-group":
-      return <ComparisonChart block={block} />;
+      return <ComparisonChart block={block} footer={footer} />;
     case "coefficient-heatmap":
       return <CoefficientHeatmap block={block} />;
     case "before-after-comparison":

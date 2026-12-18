@@ -114,6 +114,18 @@ the release-98 rollback: private staging uses its assigned domain root, while
 production retains `/glintlabs`. Export, asset verification, and local/browser
 previews share the same selection; a regression test exercises both repositories.
 
+The December 17 research drop, "Finding Common Ground in Employee Listening,"
+is authorized for private staging only, not production. Its exact revision 6
+approval supports the approved-only Pages export; it is not production editorial
+clearance. The original Word audit verified all 36 text blocks, 133 topic-table
+cells, three hyperlinks and both chart comparisons without discrepancies.
+The report appears in Reports with Home featuring disabled. Grouped table
+headings, cell emphasis, photo exposure and integrated methodology/source
+footers are presentation changes; original words, values, evidence and image
+bytes remain intact. No original Word document, editable Studio project, owner
+key or private browser state is included. Production still requires the separate
+review and authorization described in the repository instructions.
+
 1. All source paths move under `website/`, except
    `.github/workflows/site-ci.yml`, which belongs at the destination root.
    The original Node application retains its root-relative routes. The separate

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ChevronDown16Regular } from "@fluentui/react-icons/svg/chevron-down";
-import { Fragment, type ElementType, type ReactNode } from "react";
+import { Fragment, type CSSProperties, type ElementType, type ReactNode } from "react";
 
 import { SiteNavigation } from "../app/_components/site-navigation";
 import type {
@@ -254,7 +254,9 @@ function ReportImage({ block }: { block: ImageBlock }) {
       style={{
         aspectRatio,
         maxWidth: isCropped ? undefined : block.width,
-      }}
+        "--report-image-exposure": block.presentation?.brightness === undefined
+          ? undefined : `brightness(${block.presentation.brightness})`,
+      } as CSSProperties}
     >
       <Image
         alt={block.alt}
@@ -282,6 +284,7 @@ function renderBlock(
   props: ReportRendererProps,
   isReference = false,
   referenceMarkers?: ReadonlySet<string>,
+  footer?: ReactNode,
 ): ReactNode {
   const locator = `${block.source.part} · item ${block.source.index}`;
   const isAuthoring = props.mode !== "read";
@@ -315,7 +318,7 @@ function renderBlock(
             Edit component
           </button>
         ) : null}
-        <CanonicalReportComponent block={block} />
+        <CanonicalReportComponent block={block} footer={footer} />
       </div>
     );
   }
@@ -341,8 +344,33 @@ function renderBlock(
           </p>)}
         </div>;
       }
+      const sourceLabel = block.text.match(/^Sources:\s*/i)?.[0];
+      const sourceEntries = sourceLabel
+        ? Array.from(block.text.matchAll(/(?:^|\s)(\d+\))\s+/g), match => ({
+          label: match[1],
+          start: match.index + match[0].indexOf(match[1]),
+          contentStart: match.index + match[0].length,
+        }))
+        : [];
+      if (props.textOverrides?.[block.id] === undefined && sourceEntries.length > 1 &&
+        sourceEntries[0].start === sourceLabel?.length &&
+        sourceEntries.every((entry, index) => entry.label === `${index + 1})`)) {
+        return <aside className={styles.sourceNote} data-report-sources aria-label="Sources">
+          <p className={`${styles.paragraph} ${styles.sourceNoteLabel}`}>{sourceLabel}</p>
+          <ol className={`${styles.list} ${styles.referencesList} ${styles.sourceNoteList}`} role="list">
+            {sourceEntries.map((entry, index) => <li className={styles.listItem} key={entry.start}>
+              <sup className={styles.referenceMarker}>{entry.label}</sup>{" "}
+              <span><RichText block={block} start={entry.contentStart}
+                end={sourceEntries[index + 1]?.start ?? block.text.length}
+                reference={isReference} referenceMarkers={referenceMarkers} /></span>
+            </li>)}
+          </ol>
+        </aside>;
+      }
+      const isSourceNote = /^Source:\s/i.test(block.text);
       return (
-        <p className={styles.paragraph}>
+        <p className={`${styles.paragraph} ${isSourceNote ? styles.sourceNoteParagraph : ""}`}
+          data-report-source={isSourceNote || undefined}>
           {props.textOverrides?.[block.id] ?? <RichText block={block} reference={isReference} referenceMarkers={referenceMarkers} />}
         </p>
       );
@@ -463,7 +491,7 @@ function renderBlock(
     case "data-visual-source": {
       if (block.tablePresentation) {
         return <div className={styles.canonicalVisual} data-report-component="data-table">
-          <ReportTable block={block} />
+          <ReportTable block={block} footer={footer} />
         </div>;
       }
       if (props.manifest.readerPresentation?.rowHeaderTableBlockIds.includes(block.id)) {
@@ -588,8 +616,27 @@ function reportContent(
     previousBlockWasReference = isReference;
     if (block.type !== "list-item") {
       briefHeadingIndex = isResearchBriefHeading(block) ? content.length : undefined;
+      const method = blocks[index + 1];
+      const citation = blocks[index + 2];
+      const supportsFooter = block.type === "grouped-bar-comparison" ||
+        (block.type === "data-visual-source" && block.tablePresentation);
+      const footerBlocks = props.mode === "read" && supportsFooter &&
+        props.blockOverrides?.[block.id] == null &&
+        method?.type === "paragraph" && method.text.trim() &&
+        citation?.type === "paragraph" && /^Sources?:\s/i.test(citation.text) &&
+        !props.hiddenBlockIds?.has(method.id) && !props.hiddenBlockIds?.has(citation.id)
+        ? [method, citation] : [];
+      const footer = footerBlocks.length ? <div className={styles.visualFootnote}
+        data-report-figure-footer role="note">
+        {footerBlocks.map(note => <div className={styles.reportBlock}
+          id={`report-block-${note.id}`} key={note.id}>
+          {props.blockOverrides?.[note.id] ?? renderBlock(note, props, isReference, referenceMarkers)}
+        </div>)}
+      </div> : undefined;
       const blockClassName = [
         styles.reportBlock,
+        block.type === "paragraph" && block.text.trimEnd().endsWith(":") &&
+          blocks[index + 1]?.type === "list-item" ? styles.listLeadIn : "",
         isReference ? styles.referencesBlock : "",
         startsReferences ? styles.referencesStart : "",
         "paragraphBreakBefore" in block && block.paragraphBreakBefore && block.type === "paragraph"
@@ -612,10 +659,11 @@ function reportContent(
           {startsReferences && !isReferencesHeading(block) &&
             (props.manifest.readerPresentation || props.manifest.wordStyles) ? <>
             <h2 className={`${styles.heading2} ${styles.referencesHeading}`}>References</h2>
-            {props.blockOverrides?.[block.id] ?? renderBlock(block, props, isReference, referenceMarkers)}
-          </> : isDivider ? null : props.blockOverrides?.[block.id] ?? renderBlock(block, props, isReference, referenceMarkers)}
+            {props.blockOverrides?.[block.id] ?? renderBlock(block, props, isReference, referenceMarkers, footer)}
+          </> : isDivider ? null : props.blockOverrides?.[block.id] ?? renderBlock(block, props, isReference, referenceMarkers, footer)}
         </div>,
       );
+      index += footerBlocks.length;
       continue;
     }
 
@@ -838,7 +886,9 @@ export function ReportRenderer(props: ReportRendererProps) {
             height={heroImageBlock?.height ?? 640}
             style={heroImageBlock ? {
               objectPosition: `${imagePresentation(heroImageBlock).focalPointX}% ${imagePresentation(heroImageBlock).focalPointY}%`,
-            } : undefined}
+              "--report-image-exposure": heroImageBlock.presentation?.brightness === undefined
+                ? undefined : `brightness(${heroImageBlock.presentation.brightness})`,
+            } as CSSProperties : undefined}
             priority
             src={
               heroImageBlock?.dataUrl

@@ -4396,15 +4396,15 @@
       "source": "src/manifest/report-manifest.test.ts",
       "destination": "website/src/manifest/report-manifest.test.ts",
       "sourceSha256": "0f824e59dcf170775a59e5fc65fb513b22541a12cf167a5252fded4a3b8bdffb",
-      "destinationSha256": "19de6c3c6f510c1148c65fa13a0f2c0d0fb97e86360a1c0d6e8d808d87e40c7e",
-      "intentionalDifference": "Current Studio compatibility regression coverage, including supported chart schema, approved Pages export, literal data/source integrity, public release receipt, and homepage placement. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Verifies that reader parsing retains saved header focal points and hidden chart legends."
+      "destinationSha256": "bf30c9ed8a7cb9b0a9903bc9f15070109acbe8a74131dbfe2f3419612ecaf72d",
+      "intentionalDifference": "Current Studio compatibility regression coverage, including supported chart schema, approved Pages export, literal data/source integrity, public release receipt, and homepage placement. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Verifies that reader parsing retains saved header focal points and hidden chart legends. December presentation coverage retains grouped table headings, explicit cell highlights and bounded image brightness, with invalid table-shape checks."
     },
     {
       "source": "src/manifest/report-manifest.ts",
       "destination": "website/src/manifest/report-manifest.ts",
       "sourceSha256": "b2de33d8ef120eba6b16988efd7b016c1bfac402d8a7918676791e21363c25fd",
-      "destinationSha256": "d9eca98705ca9a894e7a242d129b67a16d22846160f7924cf37d4eac75355131",
-      "intentionalDifference": "Exact current standalone Studio public-format schema/model/rendering dependency port from verified staging 7d5d27a98a206421133010df117204a810353092; historical migration source provenance is unchanged. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Retains the optional default-visible chart legend setting from Studio."
+      "destinationSha256": "ce8d166bb9466c43645e03d48e556a67c12cbe9b15afb875a5688e9c9ae789b6",
+      "intentionalDifference": "Exact current standalone Studio public-format schema/model/rendering dependency port from verified staging 7d5d27a98a206421133010df117204a810353092; historical migration source provenance is unchanged. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Retains the optional default-visible chart legend setting from Studio. December presentation adds validated optional grouped table headings, explicit cell highlights and image brightness without changing source content or raw values."
     },
     {
       "source": "src/middleware.ts",
@@ -4648,15 +4648,15 @@
       "source": "src/report-system/report-renderer.module.css",
       "destination": "website/src/report-system/report-renderer.module.css",
       "sourceSha256": "2f87ac1839f8a7735beb5b2ead6e4fb33edff245d971bdab0ab6d39561c98668",
-      "destinationSha256": "e6df58bbb2abc62b71f14307582c46dedbfe98a19c841284ac9e4b5eea975c6e",
-      "intentionalDifference": "Adds exact current Studio text-callout styling while retaining production reader spacing and mobile metadata. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Native tables reuse the existing light-header reader treatment and chart-card light-blue outline with rounded corners. Header fills and row dividers reach the outline; text retains 24px padding, with an inset keyboard focus indicator. Explicitly restores persistent underlines on report paragraph and list hyperlinks despite the site-wide anchor reset."
+      "destinationSha256": "5e37c5f2211b8025e268e04647e918079ea7d5820fbc31be0e9e41656059cbaf",
+      "intentionalDifference": "Adds exact current Studio text-callout styling while retaining production reader spacing and mobile metadata. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Native tables reuse the existing light-header reader treatment and chart-card light-blue outline with rounded corners. Header fills and row dividers reach the outline; text retains 24px padding, with an inset keyboard focus indicator. Explicitly restores persistent underlines on report paragraph and list hyperlinks despite the site-wide anchor reset. December polish adds Soft graphite grouped headings, explicit top-three highlights, tighter body lists and colon lead-ins, and compact source/methodology footers with grey dividers."
     },
     {
       "source": "src/report-system/report-renderer.tsx",
       "destination": "website/src/report-system/report-renderer.tsx",
       "sourceSha256": "862d43be55da72ef46d10dad23395372be76513cefac999a68410138eb5fabf8",
-      "destinationSha256": "c4f40ea18549c6e1819d705b432fe1dfead9d5a3ff3e7bb9eb8111acdf89e5c2",
-      "intentionalDifference": "Adds optional source-derived ordered-list groups using existing list styling, a shared colon-free display label for brief headings and side navigation, and semantic source divider markers using existing section rules without duplicating a following heading border. Imported text, section anchors, other punctuation and styles remain unchanged. Selectively integrates current Studio public formats, rich marks, callouts, Word styles, reader presentation, table headers, and explicit heroes while preserving production layout/date/mobile metadata/footer/editing behavior. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Applies saved image focal points to explicit header photos without changing the existing hero-selection policy."
+      "destinationSha256": "89545b3948df4e585c168afc0cc38ad8bbd85e947a9b9a4eeb7ba31cb67c4a12",
+      "intentionalDifference": "Adds optional source-derived ordered-list groups using existing list styling, a shared colon-free display label for brief headings and side navigation, and semantic source divider markers using existing section rules without duplicating a following heading border. Imported text, section anchors, other punctuation and styles remain unchanged. Selectively integrates current Studio public formats, rich marks, callouts, Word styles, reader presentation, table headers, and explicit heroes while preserving production layout/date/mobile metadata/footer/editing behavior. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Applies saved image focal points to explicit header photos without changing the existing hero-selection policy. December reader presentation applies optional brightness, numbers existing Sources entries, tightens colon-led lists and groups original methodology/source blocks into supported visual footers without changing text, links, IDs or authoring order."
     },
     {
       "source": "src/report-system/report-side-nav.module.css",
@@ -4718,8 +4718,8 @@
       "source": "src/visualization/canonical-report-components.tsx",
       "destination": "website/src/visualization/canonical-report-components.tsx",
       "sourceSha256": "a24316f406d6688c53d5890c48751fef8fe785d97f74ed10cac4cd994a71b581",
-      "destinationSha256": "01ce7854e2dd46c890458681e92cc010c7be6e8b5cd85f9f32707422cd5d5d62",
-      "intentionalDifference": "Exact current standalone Studio public-format schema/model/rendering dependency port from verified staging 7d5d27a98a206421133010df117204a810353092; historical migration source provenance is unchanged. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance."
+      "destinationSha256": "5bf93bb891812aae183682a14bdf00eaca7ffdcd5a68c71f32b46b5a74f64fa8",
+      "intentionalDifference": "Exact current standalone Studio public-format schema/model/rendering dependency port from verified staging 7d5d27a98a206421133010df117204a810353092; historical migration source provenance is unchanged. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. December reader presentation forwards an optional source/methodology footer to comparison charts."
     },
     {
       "source": "src/visualization/data-visual-preview.ts",
