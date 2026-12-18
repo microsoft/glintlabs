@@ -5,6 +5,7 @@
   container-name: report;
   container-type: inline-size;
   color: var(--report-text);
+  text-wrap: pretty;
   font-family:
     "Segoe Sans", "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif;
   background: var(--report-canvas);
@@ -20,11 +21,21 @@
 }
 
 .coverDetails li {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
   padding: 5px 10px;
   border: 1px solid var(--report-rule);
   border-radius: 12px;
   font-size: 14px;
   line-height: 20px;
+}
+
+.coverDetails li > svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
 }
 
 .coverNotice {
@@ -274,6 +285,7 @@
 }
 
 .coverTitle {
+  text-wrap: balance;
   width: 558px;
   color: #242424;
   font-family: "Georgia Var", Georgia, "Times New Roman", serif;
@@ -380,7 +392,7 @@
 }
 
 .annualReport .coverPhotoImage {
-  filter: none;
+  filter: var(--report-image-exposure, none);
 }
 
 .annualReport .coverPhotoGlowLarge,
@@ -519,7 +531,7 @@
   width: 100%;
   height: 100%;
   border-radius: 16px;
-  filter: saturate(0);
+  filter: saturate(0) var(--report-image-exposure, );
   object-fit: cover;
 }
 
@@ -615,6 +627,7 @@
   padding-top: 96px;
   margin-top: 96px;
   border-top: 1px solid var(--report-rule);
+  border-radius: var(--borderRadiusNone, 0);
 }
 
 .report:not(.annualReport) .sectionStart {
@@ -791,6 +804,7 @@
 }
 
 .textCallout {
+  text-wrap: balance;
   margin: 0 0 24px;
   padding-left: 24px;
   border-left: 4px solid var(--report-blue, #5c8df8);
@@ -807,9 +821,17 @@
   font-weight: inherit;
 }
 
+.report [data-comparison-type] h3 {
+  text-wrap: balance;
+}
+
 .paragraph,
 .listItem > span {
   white-space: pre-line;
+}
+
+.methodologyNote {
+  font-style: italic;
 }
 
 .reportTable {
@@ -900,6 +922,67 @@
   background: var(--colorNeutralBackground3, #f0f0f0);
 }
 
+.reportTable[data-grouped-headings="true"] table {
+  min-width: 720px;
+  table-layout: fixed;
+}
+
+.reportTable[data-grouped-headings="true"] colgroup:first-of-type col:first-child {
+  width: 34%;
+}
+
+.reportTable[data-grouped-headings="true"] colgroup:not(:first-of-type) col:first-child {
+  width: 8%;
+}
+
+.reportTable[data-grouped-headings="true"] th,
+.reportTable[data-grouped-headings="true"] td {
+  padding: var(--spacingVerticalM, 12px) var(--spacingHorizontalM, 12px);
+  overflow-wrap: normal;
+  word-break: normal;
+  vertical-align: middle;
+}
+
+.reportTable[data-grouped-headings="true"] thead th,
+.reportTable[data-grouped-headings="true"] tbody td {
+  text-align: center;
+}
+
+.reportTable[data-grouped-headings="true"] thead tr:last-child > :first-child {
+  text-align: left;
+}
+
+.reportTable[data-grouped-headings="true"] .reportTableCard {
+  border-color: var(--report-rule);
+}
+
+.reportTable[data-grouped-headings="true"] thead tr:first-child > * {
+  background: var(--colorNeutralBackground4, #f0f0f0);
+  color: var(--report-heading);
+}
+
+.reportTable[data-grouped-headings="true"] thead tr:last-child > * {
+  background: var(--colorNeutralBackground1, #fff);
+}
+
+.reportTable[data-grouped-headings="true"] thead tr:last-child > :not(:first-child) {
+  padding-inline: var(--spacingHorizontalS, 8px);
+  white-space: nowrap;
+}
+
+.reportTable[data-grouped-headings="true"] tbody tr:nth-child(even) {
+  background: var(--report-visual-soft);
+}
+
+.reportTable [data-cell-highlighted="true"] {
+  background: var(--report-light-blue);
+  font-weight: var(--fontWeightSemibold, 600);
+}
+
+.reportTable[data-grouped-headings="true"] [data-group-start="true"] {
+  border-left: 1px solid var(--report-rule);
+}
+
 .reportTable figcaption {
   margin: 0;
   padding: var(--spacingVerticalXXL, 24px) var(--spacingHorizontalXXL, 24px);
@@ -918,6 +1001,23 @@
   margin-top: var(--spacingVerticalM, 12px);
 }
 
+.sourceNote {
+  margin: 0 0 var(--spacingVerticalXXL, 24px);
+}
+
+.paragraph.sourceNoteLabel {
+  margin: 0 0 var(--spacingVerticalS, 8px);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.list.sourceNoteList {
+  gap: var(--spacingVerticalM, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .paragraph,
 .list {
   width: 100%;
@@ -928,6 +1028,10 @@
   font-size: 16px;
   font-weight: 420;
   line-height: 28px;
+}
+
+.listLeadIn > .paragraph {
+  margin-bottom: var(--spacingVerticalS, 8px);
 }
 
 .paragraph a,
@@ -953,7 +1057,7 @@
 
 .list {
   display: grid;
-  gap: 12px;
+  gap: var(--spacingVerticalS, 8px);
   padding: 0 0 0 20px;
   border: 0;
   background: transparent;
@@ -979,6 +1083,10 @@
   border-radius: 6px;
 }
 
+.reportBlock:has(> [data-report-component="data-table"])
+  + .reportBlock:has(+ .reportBlock > .sourceNote) > .paragraph,
+.reportBlock:has(+ .reportBlock > .sourceNoteParagraph) > .paragraph,
+.paragraph.sourceNoteParagraph,
 .referencesBlock .paragraph,
 .referencesList {
   margin-bottom: 16px;
@@ -990,6 +1098,43 @@
 .referencesBlock .paragraph a,
 .referencesList a {
   font-weight: inherit;
+}
+
+.visualFootnote.figureDescription {
+  min-width: 0;
+  margin-top: 0;
+  margin-bottom: var(--spacingVerticalXXXL, 32px);
+  text-align: left;
+}
+
+.visualFootnoteContent {
+  margin-top: var(--spacingVerticalM, 12px);
+}
+
+.visualFootnote .paragraph {
+  margin: 0 0 var(--spacingVerticalM, 12px);
+  font-size: 12px;
+  font-weight: 420;
+  line-height: 18px;
+}
+
+.visualFootnote .sourceNoteLabel {
+  margin-bottom: var(--spacingVerticalS, 8px);
+}
+
+.visualFootnote .sourceNote,
+.visualFootnoteContent > .reportBlock:last-child > .paragraph {
+  margin-bottom: 0;
+}
+
+.reportBlock:has(> .visualFootnote) > .canonicalVisual {
+  margin-top: var(--spacingVerticalXXL, 24px);
+  margin-bottom: var(--spacingVerticalM, 12px);
+}
+
+.reportBlock:has(> .visualFootnote)
+  > [data-report-component="data-table"] .reportTable {
+  margin-bottom: 0;
 }
 
 .referenceMarker {
@@ -1028,6 +1173,7 @@
   width: 100%;
   height: auto;
   border-radius: 16px;
+  filter: var(--report-image-exposure, none);
 }
 
 .imageCropped .image {
@@ -1036,7 +1182,7 @@
 }
 
 .imageGlintTreatment .image {
-  filter: grayscale(78%) saturate(48%) contrast(1.06);
+  filter: grayscale(78%) saturate(48%) contrast(1.06) var(--report-image-exposure, );
 }
 
 .imageTreatmentOverlay {
@@ -1323,6 +1469,16 @@
 .interactiveVisual {
   position: relative;
   margin: 64px 0;
+}
+
+.reportBlock:has(+ .reportBlock + .reportBlock > :is(.sourceNote, .sourceNoteParagraph))
+  > .canonicalVisual {
+  margin-bottom: var(--spacingVerticalM, 12px);
+}
+
+.reportBlock:has(+ .reportBlock + .reportBlock > .sourceNote)
+  > [data-report-component="data-table"] .reportTable {
+  margin-bottom: 0;
 }
 
 .interactiveVisual {

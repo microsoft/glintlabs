@@ -62,7 +62,7 @@ test("retains Word paragraph spacing and native table treatment through reader p
 });
 
 test("reader parsing retains saved header framing and hidden chart legends", () => {
-  const presentation = { style: "original", crop: "landscape", focalPointX: 35, focalPointY: 0 };
+  const presentation = { style: "original", crop: "landscape", focalPointX: 35, focalPointY: 0, brightness: 1.18 };
   const manifest = reportManifestSchema.parse(JSON.parse(JSON.stringify({
     ...minimumManifest, blocks: [
       ...minimumManifest.blocks,
@@ -84,6 +84,77 @@ test("reader parsing retains saved header framing and hidden chart legends", () 
     manifest.blocks[2].presentation?.differenceLabel, "Worthwhile listening gap");
   assert.equal(manifest.blocks[2].type === "grouped-column-comparison" &&
     manifest.blocks[2].presentation?.categoryNotes?.first, "n = 64");
+});
+
+test("retains grouped table headings without changing the underlying columns or cells", () => {
+  const columnGroups = [{ label: "Topic", span: 1 }, { label: "Employees (n=250)", span: 2 }];
+  const data = {
+    sourceKind: "word-table", title: "Priorities", unit: "unknown", sha256: "b".repeat(64),
+    columns: ["Topic", "Employees (n=250): Rank", "Employees (n=250): % selected"],
+    rows: [{ id: "first", cells: ["Career growth", "2", "36%"] }],
+  };
+  const parsed = reportManifestSchema.parse({ ...minimumManifest, blocks: [{
+    id: "table", type: "data-visual-source", source: { part: "word/document.xml", index: 1 },
+    data, tablePresentation: { headerRow: true, showTitle: false, tone: "blue", columnGroups },
+  }] });
+  const table = parsed.blocks[0];
+  assert.equal(table.type, "data-visual-source");
+  if (table.type !== "data-visual-source") return;
+  assert.deepEqual(table.tablePresentation?.columnGroups, columnGroups);
+  assert.deepEqual(table.data, data);
+  for (const invalidGroups of [
+    [{ label: "Topic", span: 1 }],
+    [{ label: "Topic", span: 1 }, { label: "Different audience", span: 2 }],
+    [{ label: "Topic", span: 1 }, { label: "Employees (n=250)", span: 3 }],
+  ]) {
+    assert.equal(reportManifestSchema.safeParse({ ...minimumManifest, blocks: [{
+      ...table, tablePresentation: { ...table.tablePresentation, columnGroups: invalidGroups },
+    }] }).success, false);
+  }
+});
+
+test("retains a saved reference-row chart layout without changing its series or values", () => {
+  const chart = {
+    id: "comparison", type: "grouped-bar-comparison", title: "Synthetic comparison",
+    subtitle: "Synthetic fixture", sourceNote: "Synthetic fixture",
+    series: ["First group", "Second group"],
+    groups: [{ id: "outcome", label: "Outcome", values: [75, 42] }],
+    presentation: { title: "Synthetic comparison", layout: "reference-rows", showDifference: true },
+    source: { part: "word/document.xml", index: 1 },
+  };
+  const parsed = reportManifestSchema.parse(JSON.parse(JSON.stringify({
+    ...minimumManifest, blocks: [chart],
+  }))).blocks[0];
+  assert.equal(parsed.type, "grouped-bar-comparison");
+  if (parsed.type !== "grouped-bar-comparison") return;
+  assert.equal(parsed.presentation?.layout, "reference-rows");
+  assert.deepEqual(parsed.series, chart.series);
+  assert.deepEqual(parsed.groups, chart.groups);
+  assert.equal(reportManifestSchema.safeParse({
+    ...minimumManifest,
+    blocks: [{ ...chart, presentation: { ...chart.presentation, layout: "unsupported" } }],
+  }).success, false);
+});
+
+test("retains table cell emphasis only for existing cells", () => {
+  const highlightedCells = [{ rowId: "first", column: 1 }, { rowId: "first", column: 2 }];
+  const table = {
+    id: "table", type: "data-visual-source", source: { part: "word/document.xml", index: 1 },
+    data: {
+      sourceKind: "word-table", title: "Priorities", unit: "unknown", sha256: "b".repeat(64),
+      columns: ["Topic", "Rank", "% selected"], rows: [{ id: "first", cells: ["Growth", "2", "36%"] }],
+    },
+    tablePresentation: { headerRow: true, showTitle: false, tone: "blue", highlightedCells },
+  };
+  const parsed = reportManifestSchema.parse({ ...minimumManifest, blocks: [table] }).blocks[0];
+  assert.equal(parsed.type, "data-visual-source");
+  if (parsed.type !== "data-visual-source") return;
+  assert.deepEqual(parsed.tablePresentation?.highlightedCells, highlightedCells);
+  for (const invalidCells of [[{ rowId: "missing", column: 1 }], [{ rowId: "first", column: 3 }]]) {
+    assert.equal(reportManifestSchema.safeParse({ ...minimumManifest, blocks: [{
+      ...table, tablePresentation: { ...table.tablePresentation, highlightedCells: invalidCells },
+    }] }).success, false);
+  }
 });
 
 test("accepts current Studio line charts and rejects mismatched period matrices", () => {

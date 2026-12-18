@@ -112,7 +112,7 @@ test("reader retains chart axes, plain columns, optional notes and exact evidenc
   const withLabels = await readerComponent("../src/visualization/comparison-charts.tsx", "ComparisonChart", {
     block: { ...block, presentation: { ...block.presentation, categoryNotes: { two: "n = 64" } } },
   });
-  assert.match(withLabels, /2 actions<span class="categoryNote">n = 64<\/span>/);
+  assert.match(withLabels, /2\u00a0actions<span class="categoryNote">n = 64<\/span>/);
   const pair = { ...block, type: "grouped-bar-comparison", series: ["Favorable", "Unfavorable"],
     groups: [{ id: "pair", label: "Condition", values: [87, 39] }],
     presentation: { ...block.presentation, differenceLabel: "Worthwhile listening gap" } };

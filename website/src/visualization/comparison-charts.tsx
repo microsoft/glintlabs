@@ -1,5 +1,6 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { ReportBlock } from "../manifest/report-manifest";
+import { keepLastWordsTogether } from "../report-system/typography.ts";
 import styles from "./comparison-charts.module.css";
 
 type ComparisonBlock = Extract<ReportBlock, {
@@ -11,7 +12,7 @@ export function percentagePointDifference(first: number, second: number, decimal
   return `${difference > 0 ? "+" : ""}${difference}pp`;
 }
 
-export function ComparisonChart({ block }: { block: ComparisonBlock }) {
+export function ComparisonChart({ block, footer }: { block: ComparisonBlock; footer?: ReactNode }) {
   const presentation = block.presentation;
   const sourceNote = presentation?.sourceNote ?? block.sourceNote;
   const title = presentation?.title ?? block.title;
@@ -43,10 +44,10 @@ export function ComparisonChart({ block }: { block: ComparisonBlock }) {
   }
   function categoryLabel(id: string, label: string) {
     const note = presentation?.categoryNotes?.[id];
-    return <h4>{label}{note ? <span className={styles.categoryNote}>{note}</span> : null}</h4>;
+    return <h4>{keepLastWordsTogether(label)}{note ? <span className={styles.categoryNote}>{note}</span> : null}</h4>;
   }
   return <figure className={styles.figure} data-comparison-type={block.type}
-    data-comparison-layout={sourceBars ? "source-bars" : undefined}
+    data-comparison-layout={sourceBars ? "source-bars" : presentation?.layout}
     style={sourceColors ? { "--comparison-primary": sourceColors[0], "--comparison-secondary": sourceColors[1],
       "--comparison-third": sourceColors[2] } as CSSProperties : undefined}
     data-palette={presentation?.palette ?? "brand"} data-panel-style={panelStyle}
@@ -98,6 +99,7 @@ export function ComparisonChart({ block }: { block: ComparisonBlock }) {
     {presentation?.note && !legacyAnnotation ? <p className={styles.note}><em>{presentation.note}</em></p> : null}
     {sourceNote ? <p className={styles.source}>{sourceNote}</p> : null}
     {block.verifiedSource?.synthetic ? <p className={styles.source}>Synthetic example · Not research findings</p> : null}
+    {footer}
     <div className={styles.accessibleData}>
       <table>
         <caption>{title} · Percentage values in source order</caption>

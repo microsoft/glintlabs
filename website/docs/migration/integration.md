@@ -114,6 +114,59 @@ the release-98 rollback: private staging uses its assigned domain root, while
 production retains `/glintlabs`. Export, asset verification, and local/browser
 previews share the same selection; a regression test exercises both repositories.
 
+The December 17 research drop, "Finding Common Ground in Employee Listening,"
+was initially authorized for private staging only. On December 18, 2026, the
+maintainer explicitly cleared its text and imagery for the public production
+repository, including release-branch history, and authorized recording that
+clearance in staging before opening the production PR. This supersedes the
+earlier private-only restriction. Its exact revision 13 approval supports the
+approved-only Pages export and remains unchanged; public clearance comes from
+the maintainer's separate confirmation, not package approval.
+The original Word audit verified all 36 text blocks, 133 topic-table
+cells, three hyperlinks and both chart comparisons without discrepancies.
+The report appears in Reports and first in Home's Featured section. Its card
+uses the unused Blue Plan illustration. The card and hero show the user-confirmed
+total of 1,603 employees; the individual study sample sizes in the report body
+remain unchanged. The hero also shows the report
+date, with matching histogram and people icons. Grouped table headings, cell
+emphasis, photo exposure, two existing-sentence pull quotes, collapsible
+methodology/source notes and the reference-row comparison layout are presentation
+changes; original words, values, evidence and report-body image bytes remain
+intact. Revision 12 moves the closing emphasis to the original three questions
+about what employees want to share, the decision their feedback could inform,
+and what can be reported back; the former callout remains ordinary body text.
+No original Word document, editable Studio project, owner
+key or private browser state is included. Production promotion remains subject
+to the public-content review and PR process described in the repository
+instructions; merging the production PR has not been authorized.
+
+The closing December methodology paragraph uses italic display styling without
+changing the approved publication package. A shared report-route layout restores
+the existing marketing footer for both approved publications and direct Research
+Drops. Tool details and public placeholder pages also reuse that footer; Studio
+and editor canvases are unchanged.
+
+The December 18 iteration updates seven mapped destination checksums, retaining
+all 684 source mappings and original source hashes: `package.json` registers
+focused typography tests; `scripts/studio-editing.test.mjs` supports optional
+disclosure siblings and nonbreaking display spaces in the existing renderer
+harness; `study-card.module.css` aligns mixed badge counts; the manifest schema
+and its tests retain the optional reference-row layout; and the report renderer
+and its stylesheet implement native disclosures, refined spacing, widow-resistant
+text and decorative hero icons. New typography helpers/tests, reference-row
+chart styling, Pages-rendering test updates and the approved publication export
+are integration additions outside the original source inventory. Layout and
+display-space changes preserve text/link offsets, source data and report-body
+assets. The original rounded chart outline remains intact. Validation includes
+357 tests, ESLint, a production-style preview build, exact-content checks and
+responsive Edge/axe checks at 320, 390, 768 and 1440px.
+
+For this staging release, the maintainer also approved replacing the Pages-upload
+composite's unpinned nested action after it failed Microsoft's full-SHA policy.
+The workflow retains its official Pages tar format, one-day artifact retention,
+main-only release gates and unchanged permissions, using a directly SHA-pinned
+official artifact action instead of weakening policy enforcement.
+
 1. All source paths move under `website/`, except
    `.github/workflows/site-ci.yml`, which belongs at the destination root.
    The original Node application retains its root-relative routes. The separate

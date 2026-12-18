@@ -87,6 +87,27 @@
 .figure[data-comparison-layout="source-bars"] .mark i { height: 100%; }
 .figure[data-comparison-layout="source-bars"] .mark strong { position: absolute; inset-inline-start: calc(var(--comparison-value) + var(--spacingHorizontalS, 8px)); top: 50%; transform: translateY(-50%); font-weight: var(--fontWeightRegular, 400); }
 .figure[data-comparison-layout="source-bars"] .legend { flex-direction: column; }
+.figure[data-comparison-layout="reference-rows"] .groups[data-horizontal] .group {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 2fr);
+  gap: var(--spacingHorizontalL, 24px);
+}
+.figure[data-comparison-layout="reference-rows"] .group h4 { font-size: 16px; line-height: 24px; }
+.figure[data-comparison-layout="reference-rows"] .bars {
+  gap: var(--spacingVerticalS, 8px);
+  margin-inline-end: 4ch;
+}
+.figure[data-comparison-layout="reference-rows"] .difference {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--spacingHorizontalS, 8px);
+  justify-self: stretch;
+}
+.figure[data-comparison-layout="reference-rows"] .difference strong {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
 .comparisonArrow { position: absolute; inset: 20px 0; color: var(--colorNeutralForeground3, #616161); }
 .connectorStart, .connectorEnd { position: absolute; inset-inline-end: -56px; border-top: 1px solid currentColor; }
 .connectorStart { top: 0; inset-inline-start: calc(var(--comparison-first) + 48px); }
@@ -135,6 +156,13 @@
   .figure[data-comparison-layout="source-bars"] .group { grid-template-columns: minmax(0, 1fr); gap: var(--spacingVerticalM, 12px); }
   .figure[data-comparison-layout="source-bars"] h4 { text-align: start; }
   .columns { height: calc(144px + var(--comparison-column-headroom)); }
+}
+@container comparison-chart (max-width: 600px) {
+  .figure[data-comparison-layout="reference-rows"] .groups[data-horizontal] .group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacingVerticalM, 12px);
+  }
+  .figure[data-comparison-layout="reference-rows"] .difference { justify-self: stretch; }
 }
 @media (forced-colors: active) {
   .figure { --comparison-pattern-ink: Canvas; }

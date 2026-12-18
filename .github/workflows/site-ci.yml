@@ -63,11 +63,20 @@ jobs:
           GLINTLABS_PAGES_TELEMETRY: ${{ vars.GLINTLABS_PAGES_TELEMETRY == 'true' && 'true' || 'false' }}
           GLINTLABS_PAGES_CLARITY: ${{ vars.GLINTLABS_PAGES_CLARITY == 'true' && 'true' || 'false' }}
 
+      - name: Archive public reader only
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          tar --dereference --hard-dereference --directory out \
+            -cf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
+
       - name: Upload public reader only
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          path: website/out
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
