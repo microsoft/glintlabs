@@ -115,9 +115,14 @@ production retains `/glintlabs`. Export, asset verification, and local/browser
 previews share the same selection; a regression test exercises both repositories.
 
 The December 17 research drop, "Finding Common Ground in Employee Listening,"
-is authorized for private staging only, not production. Its exact revision 13
-approval supports the approved-only Pages export; it is not production editorial
-clearance. The original Word audit verified all 36 text blocks, 133 topic-table
+was initially authorized for private staging only. On December 18, 2026, the
+maintainer explicitly cleared its text and imagery for the public production
+repository, including release-branch history, and authorized recording that
+clearance in staging before opening the production PR. This supersedes the
+earlier private-only restriction. Its exact revision 13 approval supports the
+approved-only Pages export and remains unchanged; public clearance comes from
+the maintainer's separate confirmation, not package approval.
+The original Word audit verified all 36 text blocks, 133 topic-table
 cells, three hyperlinks and both chart comparisons without discrepancies.
 The report appears in Reports and first in Home's Featured section. Its card
 uses the unused Blue Plan illustration. The card and hero show the user-confirmed
@@ -131,8 +136,9 @@ intact. Revision 12 moves the closing emphasis to the original three questions
 about what employees want to share, the decision their feedback could inform,
 and what can be reported back; the former callout remains ordinary body text.
 No original Word document, editable Studio project, owner
-key or private browser state is included. Production still requires the separate
-review and authorization described in the repository instructions.
+key or private browser state is included. Production promotion remains subject
+to the public-content review and PR process described in the repository
+instructions; merging the production PR has not been authorized.
 
 The closing December methodology paragraph uses italic display styling without
 changing the approved publication package. A shared report-route layout restores
