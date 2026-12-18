@@ -115,7 +115,7 @@ production retains `/glintlabs`. Export, asset verification, and local/browser
 previews share the same selection; a regression test exercises both repositories.
 
 The December 17 research drop, "Finding Common Ground in Employee Listening,"
-is authorized for private staging only, not production. Its exact revision 11
+is authorized for private staging only, not production. Its exact revision 12
 approval supports the approved-only Pages export; it is not production editorial
 clearance. The original Word audit verified all 36 text blocks, 133 topic-table
 cells, three hyperlinks and both chart comparisons without discrepancies.
@@ -126,7 +126,10 @@ date, with matching histogram and people icons. Grouped table headings, cell
 emphasis, photo exposure, two existing-sentence pull quotes, collapsible
 methodology/source notes and the reference-row comparison layout are presentation
 changes; original words, values, evidence and report-body image bytes remain
-intact. No original Word document, editable Studio project, owner
+intact. Revision 12 moves the closing emphasis to the original three questions
+about what employees want to share, the decision their feedback could inform,
+and what can be reported back; the former callout remains ordinary body text.
+No original Word document, editable Studio project, owner
 key or private browser state is included. Production still requires the separate
 review and authorization described in the repository instructions.
 
