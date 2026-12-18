@@ -5,6 +5,7 @@
   container-name: report;
   container-type: inline-size;
   color: var(--report-text);
+  text-wrap: pretty;
   font-family:
     "Segoe Sans", "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif;
   background: var(--report-canvas);
@@ -20,11 +21,21 @@
 }
 
 .coverDetails li {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
   padding: 5px 10px;
   border: 1px solid var(--report-rule);
   border-radius: 12px;
   font-size: 14px;
   line-height: 20px;
+}
+
+.coverDetails li > svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
 }
 
 .coverNotice {
@@ -274,6 +285,7 @@
 }
 
 .coverTitle {
+  text-wrap: balance;
   width: 558px;
   color: #242424;
   font-family: "Georgia Var", Georgia, "Times New Roman", serif;
@@ -791,6 +803,7 @@
 }
 
 .textCallout {
+  text-wrap: balance;
   margin: 0 0 24px;
   padding-left: 24px;
   border-left: 4px solid var(--report-blue, #5c8df8);
@@ -805,6 +818,10 @@
 
 .textCallout strong {
   font-weight: inherit;
+}
+
+.report [data-comparison-type] h3 {
+  text-wrap: balance;
 }
 
 .paragraph,
@@ -1078,11 +1095,15 @@
   font-weight: inherit;
 }
 
-.visualFootnote {
+.visualFootnote.figureDescription {
   min-width: 0;
-  padding-top: var(--spacingVerticalM, 12px);
-  border-top: 1px solid var(--report-rule);
+  margin-top: 0;
+  margin-bottom: var(--spacingVerticalXXXL, 32px);
   text-align: left;
+}
+
+.visualFootnoteContent {
+  margin-top: var(--spacingVerticalM, 12px);
 }
 
 .visualFootnote .paragraph {
@@ -1097,12 +1118,18 @@
 }
 
 .visualFootnote .sourceNote,
-.visualFootnote > .reportBlock:last-child > .paragraph {
+.visualFootnoteContent > .reportBlock:last-child > .paragraph {
   margin-bottom: 0;
 }
 
-.reportTableCard > .visualFootnote {
-  padding: var(--spacingVerticalM, 12px) var(--spacingHorizontalXXL, 24px);
+.reportBlock:has(> .visualFootnote) > .canonicalVisual {
+  margin-top: var(--spacingVerticalXXL, 24px);
+  margin-bottom: var(--spacingVerticalM, 12px);
+}
+
+.reportBlock:has(> .visualFootnote)
+  > [data-report-component="data-table"] .reportTable {
+  margin-bottom: 0;
 }
 
 .referenceMarker {

@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { ChevronDown16Regular } from "@fluentui/react-icons/svg/chevron-down";
+import { DataHistogram16Regular } from "@fluentui/react-icons/svg/data-histogram";
+import { People16Regular } from "@fluentui/react-icons/svg/people";
 import { Fragment, type CSSProperties, type ElementType, type ReactNode } from "react";
 
 import { SiteNavigation } from "../app/_components/site-navigation";
@@ -32,6 +34,7 @@ import {
 } from "./report-style";
 import styles from "./report-renderer.module.css";
 import { ReportTable } from "./report-table";
+import { keepLastWordsTogether } from "./typography.ts";
 
 type ImageBlock = Extract<ReportBlock, { type: "image" }>;
 type TextBlock = Extract<
@@ -138,13 +141,15 @@ function RichText({ block, reference = false, referenceMarkers, start = 0, end =
   start?: number; end?: number;
 }) {
   const links = block.links ?? [];
+  const displayText = block.text.slice(0, start) +
+    keepLastWordsTogether(block.text.slice(start, end)) + block.text.slice(end);
   const label = reference ? block.text.match(/^\s*\[\d+\]/)?.[0] : undefined;
   const markers = Array.from(block.text.matchAll(/\[\d+\]/g))
     .filter(marker => reference ? marker.index + marker[0].length === label?.length
       : referenceMarkers?.has(marker[0]))
     .map(marker => ({ start: marker.index, end: marker.index + marker[0].length }));
   if (links.length === 0 && markers.length === 0 && !block.marks?.length) {
-    return block.text.slice(start, end);
+    return displayText.slice(start, end);
   }
 
   function textRange(start: number, end: number) {
@@ -158,7 +163,7 @@ function RichText({ block, reference = false, referenceMarkers, start = 0, end =
       const from = boundaries[index];
       const to = boundaries[index + 1];
       const mark = block.marks?.find(range => range.start <= from && range.end >= to);
-      let text: ReactNode = block.text.slice(from, to);
+      let text: ReactNode = displayText.slice(from, to);
       if (mark?.italic) text = <em>{text}</em>;
       if (mark?.bold) text = <strong>{text}</strong>;
       if (mark?.superscript || markers.some(range => range.start <= from && range.end >= to)) {
@@ -284,7 +289,6 @@ function renderBlock(
   props: ReportRendererProps,
   isReference = false,
   referenceMarkers?: ReadonlySet<string>,
-  footer?: ReactNode,
 ): ReactNode {
   const locator = `${block.source.part} · item ${block.source.index}`;
   const isAuthoring = props.mode !== "read";
@@ -318,7 +322,7 @@ function renderBlock(
             Edit component
           </button>
         ) : null}
-        <CanonicalReportComponent block={block} footer={footer} />
+        <CanonicalReportComponent block={block} />
       </div>
     );
   }
@@ -331,7 +335,7 @@ function renderBlock(
           {block.marks?.length || block.links?.length
             ? props.textOverrides?.[block.id] ?? <RichText block={block} reference={isReference} referenceMarkers={referenceMarkers}
               end={isResearchBriefHeading(block) ? headingLabel(block).length : block.text.length} />
-            : isResearchBriefHeading(block) ? headingLabel(block) : props.textOverrides?.[block.id] ?? block.text}
+            : isResearchBriefHeading(block) ? headingLabel(block) : props.textOverrides?.[block.id] ?? keepLastWordsTogether(block.text)}
         </Heading>
       );
     }
@@ -491,7 +495,7 @@ function renderBlock(
     case "data-visual-source": {
       if (block.tablePresentation) {
         return <div className={styles.canonicalVisual} data-report-component="data-table">
-          <ReportTable block={block} footer={footer} />
+          <ReportTable block={block} />
         </div>;
       }
       if (props.manifest.readerPresentation?.rowHeaderTableBlockIds.includes(block.id)) {
@@ -618,21 +622,28 @@ function reportContent(
       briefHeadingIndex = isResearchBriefHeading(block) ? content.length : undefined;
       const method = blocks[index + 1];
       const citation = blocks[index + 2];
-      const supportsFooter = block.type === "grouped-bar-comparison" ||
+      const supportsNotes = block.type === "grouped-bar-comparison" ||
         (block.type === "data-visual-source" && block.tablePresentation);
-      const footerBlocks = props.mode === "read" && supportsFooter &&
+      const noteBlocks = props.mode === "read" && supportsNotes &&
         props.blockOverrides?.[block.id] == null &&
         method?.type === "paragraph" && method.text.trim() &&
         citation?.type === "paragraph" && /^Sources?:\s/i.test(citation.text) &&
         !props.hiddenBlockIds?.has(method.id) && !props.hiddenBlockIds?.has(citation.id)
         ? [method, citation] : [];
-      const footer = footerBlocks.length ? <div className={styles.visualFootnote}
-        data-report-figure-footer role="note">
-        {footerBlocks.map(note => <div className={styles.reportBlock}
-          id={`report-block-${note.id}`} key={note.id}>
-          {props.blockOverrides?.[note.id] ?? renderBlock(note, props, isReference, referenceMarkers)}
-        </div>)}
-      </div> : undefined;
+      const visualNote = noteBlocks.length ? <details
+        className={`${styles.accessibleData} ${styles.figureDescription} ${styles.visualFootnote}`}
+        data-report-visual-note>
+        <summary>
+          <span>Read methodology and sources</span>
+          <ChevronDown16Regular aria-hidden="true" />
+        </summary>
+        <div className={styles.visualFootnoteContent} role="note">
+          {noteBlocks.map(note => <div className={styles.reportBlock}
+            id={`report-block-${note.id}`} key={note.id}>
+            {props.blockOverrides?.[note.id] ?? renderBlock(note, props, isReference, referenceMarkers)}
+          </div>)}
+        </div>
+      </details> : undefined;
       const blockClassName = [
         styles.reportBlock,
         block.type === "paragraph" && block.text.trimEnd().endsWith(":") &&
@@ -659,11 +670,12 @@ function reportContent(
           {startsReferences && !isReferencesHeading(block) &&
             (props.manifest.readerPresentation || props.manifest.wordStyles) ? <>
             <h2 className={`${styles.heading2} ${styles.referencesHeading}`}>References</h2>
-            {props.blockOverrides?.[block.id] ?? renderBlock(block, props, isReference, referenceMarkers, footer)}
-          </> : isDivider ? null : props.blockOverrides?.[block.id] ?? renderBlock(block, props, isReference, referenceMarkers, footer)}
+            {props.blockOverrides?.[block.id] ?? renderBlock(block, props, isReference, referenceMarkers)}
+          </> : isDivider ? null : props.blockOverrides?.[block.id] ?? renderBlock(block, props, isReference, referenceMarkers)}
+          {visualNote}
         </div>,
       );
-      index += footerBlocks.length;
+      index += noteBlocks.length;
       continue;
     }
 
@@ -869,9 +881,15 @@ export function ReportRenderer(props: ReportRendererProps) {
           {coverEyebrow ? (
             <p className={styles.coverEyebrow}>{coverEyebrow}</p>
           ) : null}
-          <h1 className={styles.coverTitle}>{coverTitle}</h1>
+          <h1 className={styles.coverTitle}>{keepLastWordsTogether(coverTitle)}</h1>
           {props.coverNotice ? <p className={styles.coverNotice} role="note">{props.coverNotice}</p> : null}
-          {coverDetails ? <ul className={styles.coverDetails} aria-label="Report details">{coverDetails.map(detail => <li key={detail}>{detail}</li>)}</ul> : null}
+          {coverDetails ? <ul className={styles.coverDetails} aria-label="Report details">{coverDetails.map(detail => (
+            <li key={detail}>
+              {detail.endsWith("Research Drop") ? <DataHistogram16Regular aria-hidden="true" /> :
+                /^\d[\d,]* Employees?$/u.test(detail) ? <People16Regular aria-hidden="true" /> : null}
+              <span>{keepLastWordsTogether(detail)}</span>
+            </li>
+          ))}</ul> : null}
           {coverSummary ? (
             <p className={styles.coverSummary}>{coverSummary}</p>
           ) : null}

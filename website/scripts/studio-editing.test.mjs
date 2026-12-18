@@ -6,6 +6,7 @@ import ts from "typescript";
 import { reportManifestSchema } from "../src/manifest/report-manifest.ts";
 import { createStudioProject, hasStudioProjectChanges } from "../src/project/studio-project.ts";
 import { reportAuthor } from "../src/project/report-author.ts";
+import { keepLastWordsTogether } from "../src/report-system/typography.ts";
 
 const source = ts.createSourceFile(
   "publishing-studio.tsx",
@@ -530,6 +531,7 @@ test("only lists in the Research Drop in Brief section get a card", () => {
     exports: {},
     require() { return { jsx, jsxs: jsx }; },
     RichText: "rich-text",
+    keepLastWordsTogether,
     renderBlock: (block) => block.text,
     isResearchBriefHeading: componentFunction("isResearchBriefHeading", {}, rendererSource),
     isReferencesHeading: componentFunction("isReferencesHeading", {}, rendererSource),
@@ -567,7 +569,7 @@ test("only lists in the Research Drop in Brief section get a card", () => {
   assert.equal(cards.length, 2);
   for (const card of cards) {
     assert.equal(card.props.children[0].type, "div");
-    assert.equal(card.props.children[0].props.children, blocks.find((block) => `report-block-${block.id}` === card.props.children[0].props.id).text);
+    assert.equal(card.props.children[0].props.children[0], blocks.find((block) => `report-block-${block.id}` === card.props.children[0].props.id).text);
     assert.equal(card.props.children[1].type, "ul");
   }
   const lists = rendered.flatMap((node) => node.props.className === "brief-container" ? node.props.children : [node])
@@ -594,7 +596,7 @@ test("only lists in the Research Drop in Brief section get a card", () => {
     const rendered = renderHeading(block, {});
     assert.equal(rendered.type, "h2");
     assert.equal(rendered.props.className.includes("brief-heading"), compact);
-    assert.equal(rendered.props.children, expected);
+    assert.equal(rendered.props.children.replaceAll("\u00a0", " "), expected);
     assert.equal(block.text, text);
     const override = jsx("span", { children: text });
     assert.equal(renderHeading(block, { textOverrides: { heading: override } }).props.children, compact ? expected : override);
@@ -634,14 +636,14 @@ test("source divider markers reuse section rules without duplicating a following
   for (const index of [1, 4]) {
     assert.equal(rendered[index].props.role, "separator");
     assert.equal(rendered[index].props.className, "block section");
-    assert.equal(rendered[index].props.children, null);
+    assert.equal(rendered[index].props.children[0], null);
     assert.equal(blocks[index].text, "----");
   }
   assert.equal(rendered[2].props.className, "block");
-  assert.equal(rendered[5].props.children, "Closing questions.");
+  assert.equal(rendered[5].props.children[0], "Closing questions.");
   assert.equal(rendered[6].props.className, "block section");
   assert.equal(rendered[7].props.role, undefined);
-  assert.equal(rendered[7].props.children, "Not ---- a divider.");
+  assert.equal(rendered[7].props.children[0], "Not ---- a divider.");
   const hidden = render(blocks, { hiddenBlockIds: new Set(["block-1"]) });
   assert.equal(hidden[1].props.className, "block section", "a hidden divider does not remove the next heading's rule");
 });
@@ -658,6 +660,7 @@ test("References styling stays within its section and preserves citation text an
     exports: {},
     require() { return { jsx, jsxs: jsx }; },
     RichText: "rich-text",
+    keepLastWordsTogether,
     renderBlock: (block, props, reference) => ({ block, reference }),
     isResearchBriefHeading: componentFunction("isResearchBriefHeading", {}, rendererSource),
     isReferencesHeading: componentFunction("isReferencesHeading", {}, rendererSource),
@@ -685,7 +688,7 @@ test("References styling stays within its section and preserves citation text an
   }));
   scope.reportReferenceMarkers = componentFunction("reportReferenceMarkers", scope, rendererSource);
   const rendered = componentFunction("reportContent", scope, rendererSource)(blocks, {});
-  assert.deepEqual(rendered.filter((node) => node.type === "div").map((node) => node.props.children.reference), [
+  assert.deepEqual(rendered.filter((node) => node.type === "div").map((node) => node.props.children[0].reference), [
     false, true, true, true, true, false, false, false, false,
   ]);
   assert.ok(rendered.find((node) => node.type === "ul").props.className.includes("references-list"));
@@ -695,7 +698,7 @@ test("References styling stays within its section and preserves citation text an
   }, rendererSource);
   const title = renderHeading(blocks[1], {});
   assert.equal(title.type, "h2");
-  assert.equal(title.props.children, blocks[1].text);
+  assert.equal(title.props.children.replaceAll("\u00a0", " "), blocks[1].text);
   assert.ok(title.props.className.includes("references-heading"));
   const richText = componentFunction("RichText", scope, rendererSource);
   const block = {
@@ -707,13 +710,13 @@ test("References styling stays within its section and preserves citation text an
   assert.equal(citation[0].props.children, "[1]");
   assert.equal(citation[1].type, "a");
   assert.equal(citation[1].props.href, block.links[0].href);
-  assert.equal(citation.map((node) => typeof node === "string" ? node : node.props.children).join(""), block.text);
+  assert.equal(citation.map((node) => typeof node === "string" ? node : node.props.children).join("").replaceAll("\u00a0", " "), block.text);
   assert.equal(richText({ block })[0], "[1]");
   assert.equal(richText({ block: { ...block, links: [] }, reference: true })[0].type, "sup");
-  assert.equal(richText({ block: paragraph("No citation marker."), reference: true }), "No citation marker.");
+  assert.equal(richText({ block: paragraph("No citation marker."), reference: true }).replaceAll("\u00a0", " "), "No citation marker.");
   const overlapping = richText({ block: { ...block, links: [{ ...block.links[0], start: 0 }] }, reference: true });
   const text = node => Array.isArray(node) ? node.map(text).join("")
-    : typeof node === "string" ? node : text(node.props.children);
+    : typeof node === "string" ? node.replaceAll("\u00a0", " ") : text(node.props.children);
   assert.equal(overlapping[0].type, "a");
   assert.equal(overlapping[0].props.children[0].type, "sup");
   assert.equal(text(overlapping[0]), block.text.slice(0, block.links[0].end));
@@ -731,6 +734,7 @@ test("inline citations match actual References entries and preserve all text and
     Fragment: "fragment",
     exports: {}, require() { return { jsx, jsxs: jsx }; },
     styles: { referenceMarker: "reference-marker" },
+    keepLastWordsTogether,
     isReferencesHeading: componentFunction("isReferencesHeading", {}, renderer),
   };
   const referenceMarkers = componentFunction("reportReferenceMarkers", scope, renderer);
@@ -750,7 +754,7 @@ test("inline citations match actual References entries and preserve all text and
   assert.deepEqual([...referenceMarkers(blocks, new Set(["block-3"]))], ["[1]", "[12]"]);
   assert.deepEqual([...referenceMarkers([blocks[0]])], []);
   const text = node => Array.isArray(node) ? node.map(text).join("")
-    : typeof node === "string" ? node : node ? text(node.props.children) : "";
+    : typeof node === "string" ? node.replaceAll("\u00a0", " ") : node ? text(node.props.children) : "";
   const nodes = node => Array.isArray(node) ? node.flatMap(nodes)
     : node && typeof node === "object" ? [node, ...nodes(node.props.children)] : [];
   const original = "Changes[1][2], 31% in 2025, [99], and more changes[1].";
@@ -761,7 +765,7 @@ test("inline citations match actual References entries and preserve all text and
     assert.equal(text(rendered), original);
     assert.deepEqual(nodes(rendered).filter(n => n.type === "sup").map(text), ["[1]", "[2]", "[1]"]);
     assert.deepEqual(block, before);
-    assert.equal(richText({ block, referenceMarkers: new Set() }), original, "unmatched numbers stay as written");
+    assert.equal(richText({ block, referenceMarkers: new Set() }).replaceAll("\u00a0", " "), original, "unmatched numbers stay as written");
   }
   const value = "See source[12] and keep this link.";
   const start = value.indexOf("[12]");

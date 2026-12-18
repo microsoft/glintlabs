@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { ReportBlock } from "../manifest/report-manifest";
+import { keepLastWordsTogether } from "../report-system/typography.ts";
 import styles from "./comparison-charts.module.css";
 
 type ComparisonBlock = Extract<ReportBlock, {
@@ -43,10 +44,10 @@ export function ComparisonChart({ block, footer }: { block: ComparisonBlock; foo
   }
   function categoryLabel(id: string, label: string) {
     const note = presentation?.categoryNotes?.[id];
-    return <h4>{label}{note ? <span className={styles.categoryNote}>{note}</span> : null}</h4>;
+    return <h4>{keepLastWordsTogether(label)}{note ? <span className={styles.categoryNote}>{note}</span> : null}</h4>;
   }
   return <figure className={styles.figure} data-comparison-type={block.type}
-    data-comparison-layout={sourceBars ? "source-bars" : undefined}
+    data-comparison-layout={sourceBars ? "source-bars" : presentation?.layout}
     style={sourceColors ? { "--comparison-primary": sourceColors[0], "--comparison-secondary": sourceColors[1],
       "--comparison-third": sourceColors[2] } as CSSProperties : undefined}
     data-palette={presentation?.palette ?? "brand"} data-panel-style={panelStyle}

@@ -2,7 +2,7 @@
 .cardContent { display: flex; width: 100%; min-width: 0; flex: 1; flex-direction: column; align-items: flex-start; gap: 20px; }
 .illustration { width: 128px; height: 128px; object-fit: contain; }
 .thumbnail { width: 100%; height: 128px; border-radius: 12px; object-fit: cover; }
-.cardBadges { display: flex; max-width: 100%; flex-direction: column; align-items: flex-start; gap: 8px; }
+.cardBadges { display: flex; min-height: 56px; max-width: 100%; flex-direction: column; align-items: flex-start; gap: 8px; }
 .badge, .badges > span { display: inline-flex; max-width: 100%; min-height: 24px; align-items: center; gap: 6px; padding: 3px 8px; border: 1px solid var(--site-line); border-radius: 8px; font-size: 12px; line-height: 16px; }
 .badge { color: #242424; overflow-wrap: anywhere; }
 .badge svg, .badge img, .badges svg { width: 16px; height: 16px; flex: 0 0 auto; }
@@ -21,6 +21,7 @@ a.action:hover { background: rgb(0 0 0 / 10%); }
 
 @media (max-width: 600px) {
   .card { gap: 32px; padding: 24px; }
+  .cardBadges { min-height: 0; }
   .action { min-height: 44px; }
   .photo { width: 100%; }
 }

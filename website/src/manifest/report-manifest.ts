@@ -161,6 +161,7 @@ export const chartPresentationSchema = z.object({
 export type ChartPresentation = z.infer<typeof chartPresentationSchema>;
 
 export const comparisonPresentationSchema = chartPresentationSchema.extend({
+  layout: z.literal("reference-rows").optional(),
   valueDecimals: z.number().int().min(0).max(3).optional(),
   showDifference: z.boolean().optional(),
   differenceLabel: z.string().max(240).optional(),

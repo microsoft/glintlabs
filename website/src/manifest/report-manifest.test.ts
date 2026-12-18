@@ -113,6 +113,29 @@ test("retains grouped table headings without changing the underlying columns or 
   }
 });
 
+test("retains a saved reference-row chart layout without changing its series or values", () => {
+  const chart = {
+    id: "comparison", type: "grouped-bar-comparison", title: "Synthetic comparison",
+    subtitle: "Synthetic fixture", sourceNote: "Synthetic fixture",
+    series: ["First group", "Second group"],
+    groups: [{ id: "outcome", label: "Outcome", values: [75, 42] }],
+    presentation: { title: "Synthetic comparison", layout: "reference-rows", showDifference: true },
+    source: { part: "word/document.xml", index: 1 },
+  };
+  const parsed = reportManifestSchema.parse(JSON.parse(JSON.stringify({
+    ...minimumManifest, blocks: [chart],
+  }))).blocks[0];
+  assert.equal(parsed.type, "grouped-bar-comparison");
+  if (parsed.type !== "grouped-bar-comparison") return;
+  assert.equal(parsed.presentation?.layout, "reference-rows");
+  assert.deepEqual(parsed.series, chart.series);
+  assert.deepEqual(parsed.groups, chart.groups);
+  assert.equal(reportManifestSchema.safeParse({
+    ...minimumManifest,
+    blocks: [{ ...chart, presentation: { ...chart.presentation, layout: "unsupported" } }],
+  }).success, false);
+});
+
 test("retains table cell emphasis only for existing cells", () => {
   const highlightedCells = [{ rowId: "first", column: 1 }, { rowId: "first", column: 2 }];
   const table = {
