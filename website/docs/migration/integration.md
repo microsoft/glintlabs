@@ -115,13 +115,14 @@ production retains `/glintlabs`. Export, asset verification, and local/browser
 previews share the same selection; a regression test exercises both repositories.
 
 The December 17 research drop, "Finding Common Ground in Employee Listening,"
-is authorized for private staging only, not production. Its exact revision 12
+is authorized for private staging only, not production. Its exact revision 13
 approval supports the approved-only Pages export; it is not production editorial
 clearance. The original Word audit verified all 36 text blocks, 133 topic-table
 cells, three hyperlinks and both chart comparisons without discrepancies.
 The report appears in Reports and first in Home's Featured section. Its card
-uses the unused Blue Plan illustration. The card and hero show the primary
-survey's source-backed count of 500 employees; the hero also shows the report
+uses the unused Blue Plan illustration. The card and hero show the user-confirmed
+total of 1,603 employees; the individual study sample sizes in the report body
+remain unchanged. The hero also shows the report
 date, with matching histogram and people icons. Grouped table headings, cell
 emphasis, photo exposure, two existing-sentence pull quotes, collapsible
 methodology/source notes and the reference-row comparison layout are presentation
