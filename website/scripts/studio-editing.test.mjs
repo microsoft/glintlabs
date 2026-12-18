@@ -789,6 +789,37 @@ test("inline citations match actual References entries and preserve all text and
   assert.deepEqual(nodes(renderedLabel).filter(n => n.type === "sup").map(text), ["[1]"]);
 });
 
+test("closing Research Drop methodology is italicized without changing approved source content", () => {
+  const renderer = ts.createSourceFile(
+    "report-renderer.tsx",
+    readFileSync(new URL("../src/report-system/report-renderer.tsx", import.meta.url), "utf8"),
+    ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX,
+  );
+  const jsx = (type, props) => ({ type, props });
+  const render = componentFunction("renderBlock", {
+    exports: {}, require() { return { jsx, jsxs: jsx }; },
+    isCanonicalVisualBlock: () => false,
+    styles: { paragraph: "paragraph", methodologyNote: "methodology-note" },
+    RichText: "rich-text",
+  }, renderer);
+  const paragraph = (id, text) => ({
+    id, type: "paragraph", text, source: { part: "word/document.xml", index: 1 },
+  });
+  const methodology = paragraph("methodology", "This month’s Research Drop analyzed responses from 500 employees.");
+  const body = paragraph("body", "Original closing research findings.");
+  for (const [blocks, target, italic] of [
+    [[body, methodology], methodology, true],
+    [[methodology, body], methodology, false],
+    [[methodology, body], body, false],
+  ]) {
+    const before = structuredClone(blocks);
+    const result = render(target, { mode: "read", manifest: { blocks } });
+    assert.equal(result.props.className.includes("methodology-note"), italic);
+    assert.deepEqual(result.props.children.props.block, target);
+    assert.deepEqual(blocks, before, "presentation never alters approved wording or marks");
+  }
+});
+
 test("preview readiness waits for report content, stylesheets, fonts, and a render frame", async () => {
   const viewportSource = ts.createSourceFile(
     "studio-report-viewport.tsx",

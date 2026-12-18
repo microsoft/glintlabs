@@ -830,6 +830,10 @@
   white-space: pre-line;
 }
 
+.methodologyNote {
+  font-style: italic;
+}
+
 .reportTable {
   --borderRadiusXLarge: 20px;
   box-sizing: border-box;

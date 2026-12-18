@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { MarketingFooter } from "../../_components/marketing-footer";
 import { AnalyzeSurveyDetails } from "./analyze-survey-details";
 import styles from "./page.module.css";
 
@@ -11,8 +12,11 @@ export const metadata: Metadata = {
 
 export default function AnalyzeSurveyPage() {
   return (
-    <main className={styles.main}>
-      <AnalyzeSurveyDetails />
-    </main>
+    <>
+      <main className={styles.main}>
+        <AnalyzeSurveyDetails />
+      </main>
+      <MarketingFooter />
+    </>
   );
 }

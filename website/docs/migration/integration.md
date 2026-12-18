@@ -134,6 +134,12 @@ No original Word document, editable Studio project, owner
 key or private browser state is included. Production still requires the separate
 review and authorization described in the repository instructions.
 
+The closing December methodology paragraph uses italic display styling without
+changing the approved publication package. A shared report-route layout restores
+the existing marketing footer for both approved publications and direct Research
+Drops. Tool details and public placeholder pages also reuse that footer; Studio
+and editor canvases are unchanged.
+
 The December 18 iteration updates seven mapped destination checksums, retaining
 all 684 source mappings and original source hashes: `package.json` registers
 focused typography tests; `scripts/studio-editing.test.mjs` supports optional

@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { MarketingFooter } from "./marketing-footer";
 import styles from "./public-site-shell.module.css";
 import { SiteNavigation } from "./site-navigation";
 
@@ -9,27 +9,7 @@ export function PublicSiteHeader() {
 }
 
 export function PublicSiteFooter() {
-  return (
-    <footer className={styles.footer}>
-      <div>
-        <Link className={styles.footerBrand} href="/">
-          Glint Labs
-        </Link>
-        <p>People Science for informed workplace decisions.</p>
-      </div>
-      <nav aria-label="Footer" className={styles.footerLinks}>
-        <Link href="/reports">Reports</Link>
-        <Link href="/tools">Tools</Link>
-        <a
-          href="https://github.com/microsoft/glintlabs"
-          rel="noreferrer"
-          target="_blank"
-        >
-          GitHub source
-        </a>
-      </nav>
-    </footer>
-  );
+  return <MarketingFooter />;
 }
 
 export function PublicSiteShell({ children }: { children: ReactNode }) {

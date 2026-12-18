@@ -3528,8 +3528,8 @@
       "source": "scripts/studio-editing.test.mjs",
       "destination": "website/scripts/studio-editing.test.mjs",
       "sourceSha256": "444b0ba27fc04939b715287253a2b59efb6ea09329e21f775f30e31b044cf631",
-      "destinationSha256": "94a43d246cc0a0e04bf96d6c046244e0a2807d22bf63d71b02167b0249307084",
-      "intentionalDifference": "Extends renderer tests for colon-free brief headings, unchanged source blocks, rich-text overrides, source dividers, histogram Research Drop versus calendar Annual icons, and faithful source tables retaining the first data row and native row-header semantics. Current Studio rich-text Fragment rendering is transparent in the existing citation semantics test harness."
+      "destinationSha256": "688efbefa1cba997c39b4a0975dbe959f27f938b09ec47d2be7ae2612c766045",
+      "intentionalDifference": "Extends renderer tests for colon-free brief headings, unchanged source blocks, rich-text overrides, source dividers, histogram Research Drop versus calendar Annual icons, and faithful source tables retaining the first data row and native row-header semantics. Current Studio rich-text Fragment rendering is transparent in the existing citation semantics test harness. Verifies italic styling only for a closing Research Drop methodology paragraph without changing approved source blocks."
     },
     {
       "source": "scripts/studio-owner-key.ts",
@@ -3731,8 +3731,8 @@
       "source": "src/app/_components/public-site-shell.tsx",
       "destination": "website/src/app/_components/public-site-shell.tsx",
       "sourceSha256": "8850d459747afd06e32e59377bdce91009f56e9e086467caebe51ae9f95913cd",
-      "destinationSha256": "8850d459747afd06e32e59377bdce91009f56e9e086467caebe51ae9f95913cd",
-      "intentionalDifference": ""
+      "destinationSha256": "b62aa63297895ceca9093a71b313e8b4f9f21d7f0ba0311edc37fef069be8844",
+      "intentionalDifference": "Reuses the existing shared marketing footer on public placeholder pages so their footer navigation, disclaimer and legal links match the rest of the site."
     },
     {
       "source": "src/app/_components/publishing-studio.module.css",
@@ -4137,8 +4137,8 @@
       "source": "src/app/tools/analyze-survey/page.tsx",
       "destination": "website/src/app/tools/analyze-survey/page.tsx",
       "sourceSha256": "6dc7bd6902d9daf74b6281f0662d29f79f0a1672a0834d36c230050e6ea21457",
-      "destinationSha256": "6dc7bd6902d9daf74b6281f0662d29f79f0a1672a0834d36c230050e6ea21457",
-      "intentionalDifference": ""
+      "destinationSha256": "489a5614d0c8d79921e7fbe2ed50d5e0ec8433753bfccbe40e1da6ea0d513c3f",
+      "intentionalDifference": "Restores the existing shared marketing footer after the survey-tool detail content without changing the tool."
     },
     {
       "source": "src/app/tools/page.tsx",
@@ -4368,8 +4368,8 @@
       "source": "src/launch-reports/reports.test.ts",
       "destination": "website/src/launch-reports/reports.test.ts",
       "sourceSha256": "6dfc354d95b1d7d670f1e42a312a856670a83f2deb9e993b6574f3e2cfbc4de6",
-      "destinationSha256": "0a8aec6b857c35f5dc99c15b88c054f07c721b22c810e17e35bf31c02080f02e",
-      "intentionalDifference": "Retains original fidelity checks and the April year correction. Adds independently verified P1 text/image evidence, Reports-only placement, selected illustrations, source links, ordered findings, spanning italics, unchanged P0 formatting, May's author-confirmed citation correction, colon-free brief labels, October's approved title and March's complete original table and malformed editorial-marker normalization. Verifies the November 30 removal of Home featuring from Empowering managers while retaining the complete report. Original Word evidence is retained."
+      "destinationSha256": "d47f4852ffd9a63bacd53eb8a33ee58e5768f5ddb7ab73f3c493c9ae7edec6be",
+      "intentionalDifference": "Retains original fidelity checks and the April year correction. Adds independently verified P1 text/image evidence, Reports-only placement, selected illustrations, source links, ordered findings, spanning italics, unchanged P0 formatting, May's author-confirmed citation correction, colon-free brief labels, October's approved title and March's complete original table and malformed editorial-marker normalization. Verifies removal of Home featuring from Empowering managers and Fighting AI Slop while retaining the complete reports. Original Word evidence is retained."
     },
     {
       "source": "src/launch-reports/reports.ts",
@@ -4382,8 +4382,8 @@
       "source": "src/launch-reports/source-data.ts",
       "destination": "website/src/launch-reports/source-data.ts",
       "sourceSha256": "e95299b9f2dc4e882602c9e57c27fca3522b91675b853cc3c2c1bd036184fdc5",
-      "destinationSha256": "acdc7a8ddc9ac80b1f2d9e4a5b1f6bb6cd920e17c7b42cfdc171f8844e724121",
-      "intentionalDifference": "Adds source-mapped manifests and evidence for all five P1 reports with featured false. The November 30 update removes Home featuring from Empowering managers for an AI-first future while preserving its Reports visibility and original content. All five previously published source records remain unchanged when March, January and December are added."
+      "destinationSha256": "cf3ce1c41c006957064528ddaebea9e7f4b0940bb8a20f4ad76d38833f8d0000",
+      "intentionalDifference": "Adds source-mapped manifests and evidence for all five P1 reports with featured false. Removes Home featuring from Empowering managers for an AI-first future and Fighting AI Slop with Meta-Cognition around AI while preserving their Reports visibility and original content. All five previously published source records remain unchanged when March, January and December are added."
     },
     {
       "source": "src/launch-reports/word-format.ts",
@@ -4648,15 +4648,15 @@
       "source": "src/report-system/report-renderer.module.css",
       "destination": "website/src/report-system/report-renderer.module.css",
       "sourceSha256": "2f87ac1839f8a7735beb5b2ead6e4fb33edff245d971bdab0ab6d39561c98668",
-      "destinationSha256": "95788a1c7d4f37ba27b8f8072a980d1983a22cc15d5e57076cdb9cd1ced3e14b",
-      "intentionalDifference": "Adds exact current Studio text-callout styling while retaining production reader spacing and mobile metadata. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Native tables reuse the existing light-header reader treatment and chart-card light-blue outline with rounded corners. Header fills and row dividers reach the outline; text retains 24px padding, with an inset keyboard focus indicator. Explicitly restores persistent underlines on report paragraph and list hyperlinks despite the site-wide anchor reset. December polish adds Soft graphite grouped headings, explicit top-three highlights, tighter body lists and colon lead-ins, and compact source/methodology footers with grey dividers. Section dividers reset the shared report-block radius so their rules remain straight, without changing rounded visual frames."
+      "destinationSha256": "3d00c47887a05bd1a98eab7b309ec6d8672a43ce56bf13b4aad440e26bd7be94",
+      "intentionalDifference": "Adds exact current Studio text-callout styling while retaining production reader spacing and mobile metadata. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Native tables reuse the existing light-header reader treatment and chart-card light-blue outline with rounded corners. Header fills and row dividers reach the outline; text retains 24px padding, with an inset keyboard focus indicator. Explicitly restores persistent underlines on report paragraph and list hyperlinks despite the site-wide anchor reset. December polish adds Soft graphite grouped headings, explicit top-three highlights, tighter body lists and colon lead-ins, and compact source/methodology footers with grey dividers. Section dividers reset the shared report-block radius so their rules remain straight, without changing rounded visual frames. Closing Research Drop methodology notes use italic presentation without changing approved source formatting."
     },
     {
       "source": "src/report-system/report-renderer.tsx",
       "destination": "website/src/report-system/report-renderer.tsx",
       "sourceSha256": "862d43be55da72ef46d10dad23395372be76513cefac999a68410138eb5fabf8",
-      "destinationSha256": "da31f312a3100868717d6b65f714522d6c74dda6ed7b689847ce91a75f4c47d6",
-      "intentionalDifference": "Adds optional source-derived ordered-list groups using existing list styling, a shared colon-free display label for brief headings and side navigation, and semantic source divider markers using existing section rules without duplicating a following heading border. Imported text, section anchors, other punctuation and styles remain unchanged. Selectively integrates current Studio public formats, rich marks, callouts, Word styles, reader presentation, table headers, and explicit heroes while preserving production layout/date/mobile metadata/footer/editing behavior. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Applies saved image focal points to explicit header photos without changing the existing hero-selection policy. December reader presentation applies optional brightness, numbers existing Sources entries, tightens colon-led lists and groups original methodology/source blocks into supported visual footers without changing text, links, IDs or authoring order."
+      "destinationSha256": "804478f6d929b24edece18900606df0dc4249e5c57b20264309106225256db11",
+      "intentionalDifference": "Adds optional source-derived ordered-list groups using existing list styling, a shared colon-free display label for brief headings and side navigation, and semantic source divider markers using existing section rules without duplicating a following heading border. Imported text, section anchors, other punctuation and styles remain unchanged. Selectively integrates current Studio public formats, rich marks, callouts, Word styles, reader presentation, table headers, and explicit heroes while preserving production layout/date/mobile metadata/footer/editing behavior. November Word-authoring compatibility: preserve paragraph separation and native tables, chart axes, optional reader notes and comparison formatting without changing raw values or original source provenance. Applies saved image focal points to explicit header photos without changing the existing hero-selection policy. December reader presentation applies optional brightness, numbers existing Sources entries, tightens colon-led lists and groups original methodology/source blocks into supported visual footers without changing text, links, IDs or authoring order. Identifies only a final paragraph beginning This month's Research Drop for italic presentation without changing its manifest or provenance."
     },
     {
       "source": "src/report-system/report-side-nav.module.css",

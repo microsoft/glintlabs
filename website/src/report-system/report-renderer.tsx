@@ -372,8 +372,10 @@ function renderBlock(
         </aside>;
       }
       const isSourceNote = /^Source:\s/i.test(block.text);
+      const isClosingMethodology = block.id === props.manifest.blocks.at(-1)?.id &&
+        /^This month[’']s Research Drop\b/u.test(block.text);
       return (
-        <p className={`${styles.paragraph} ${isSourceNote ? styles.sourceNoteParagraph : ""}`}
+        <p className={`${styles.paragraph} ${isSourceNote ? styles.sourceNoteParagraph : ""} ${isClosingMethodology ? styles.methodologyNote : ""}`}
           data-report-source={isSourceNote || undefined}>
           {props.textOverrides?.[block.id] ?? <RichText block={block} reference={isReference} referenceMarkers={referenceMarkers} />}
         </p>

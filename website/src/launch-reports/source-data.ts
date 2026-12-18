@@ -928,7 +928,7 @@ export const launchReportSources = [
   {
     "slug": "fighting-ai-slop-with-meta-cognition-around-ai",
     "privatePreview": false,
-    "featured": true,
+    "featured": false,
     "manifest": {
       "schemaVersion": "0.1.0",
       "source": {
