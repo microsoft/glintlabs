@@ -115,16 +115,35 @@ production retains `/glintlabs`. Export, asset verification, and local/browser
 previews share the same selection; a regression test exercises both repositories.
 
 The December 17 research drop, "Finding Common Ground in Employee Listening,"
-is authorized for private staging only, not production. Its exact revision 6
+is authorized for private staging only, not production. Its exact revision 11
 approval supports the approved-only Pages export; it is not production editorial
 clearance. The original Word audit verified all 36 text blocks, 133 topic-table
 cells, three hyperlinks and both chart comparisons without discrepancies.
-The report appears in Reports with Home featuring disabled. Grouped table
-headings, cell emphasis, photo exposure and integrated methodology/source
-footers are presentation changes; original words, values, evidence and image
-bytes remain intact. No original Word document, editable Studio project, owner
+The report appears in Reports and first in Home's Featured section. Its card
+uses the unused Blue Plan illustration. The card and hero show the primary
+survey's source-backed count of 500 employees; the hero also shows the report
+date, with matching histogram and people icons. Grouped table headings, cell
+emphasis, photo exposure, two existing-sentence pull quotes, collapsible
+methodology/source notes and the reference-row comparison layout are presentation
+changes; original words, values, evidence and report-body image bytes remain
+intact. No original Word document, editable Studio project, owner
 key or private browser state is included. Production still requires the separate
 review and authorization described in the repository instructions.
+
+The December 18 iteration updates seven mapped destination checksums, retaining
+all 684 source mappings and original source hashes: `package.json` registers
+focused typography tests; `scripts/studio-editing.test.mjs` supports optional
+disclosure siblings and nonbreaking display spaces in the existing renderer
+harness; `study-card.module.css` aligns mixed badge counts; the manifest schema
+and its tests retain the optional reference-row layout; and the report renderer
+and its stylesheet implement native disclosures, refined spacing, widow-resistant
+text and decorative hero icons. New typography helpers/tests, reference-row
+chart styling, Pages-rendering test updates and the approved publication export
+are integration additions outside the original source inventory. Layout and
+display-space changes preserve text/link offsets, source data and report-body
+assets. The original rounded chart outline remains intact. Validation includes
+357 tests, ESLint, a production-style preview build, exact-content checks and
+responsive Edge/axe checks at 320, 390, 768 and 1440px.
 
 For this staging release, the maintainer also approved replacing the Pages-upload
 composite's unpinned nested action after it failed Microsoft's full-SHA policy.
