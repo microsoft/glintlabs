@@ -14,8 +14,8 @@
       "source": ".github/workflows/site-ci.yml",
       "destination": ".github/workflows/site-ci.yml",
       "sourceSha256": "21ed094e6da10c12eb4e2c9b57bbee6305a1f8fafef492661dae0c7ea6951ba0",
-      "destinationSha256": "ea831ea5178e2c7c6edcf7d50f1a437a2a18016cf95c883ecb9b2e1ebaa96423",
-      "intentionalDifference": "Relocated to destination root with website working directory/npm cache, Node22.23.4 and inventory check; preserves source checks, adds verified static-reader build and explicitly authorized main-only GitHub Pages deployment. Subsequent maintainer-approved telemetry adds a disabled-by-default main-only Pages flag and an intercepted browser release gate when enabled. The approved automatic-analytics policy renames that gate to match its first-visit and retained privacy-protection checks. The requested Clarity integration adds an independent main-only production flag and extends the intercepted analytics release gate to either provider."
+      "destinationSha256": "2468e6e347355e745bdf449e9207f20aa1db0334339fc04f305ea688ae6af4ec",
+      "intentionalDifference": "Relocated to destination root with website working directory/npm cache, Node22.23.4 and inventory check; preserves source checks, adds verified static-reader build and explicitly authorized main-only GitHub Pages deployment. Subsequent maintainer-approved telemetry adds a disabled-by-default main-only Pages flag and an intercepted browser release gate when enabled. The approved automatic-analytics policy renames that gate to match its first-visit and retained privacy-protection checks. The requested Clarity integration adds an independent main-only production flag and extends the intercepted analytics release gate to either provider. December staging release replaces the Pages upload composite's unpinned nested action with the same public-reader tar format and a directly full-SHA-pinned official upload-artifact action, explicitly approved by the maintainer; permissions, retention and main-only deployment gates remain unchanged."
     },
     {
       "source": ".gitignore",

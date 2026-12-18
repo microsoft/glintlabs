@@ -126,6 +126,12 @@ bytes remain intact. No original Word document, editable Studio project, owner
 key or private browser state is included. Production still requires the separate
 review and authorization described in the repository instructions.
 
+For this staging release, the maintainer also approved replacing the Pages-upload
+composite's unpinned nested action after it failed Microsoft's full-SHA policy.
+The workflow retains its official Pages tar format, one-day artifact retention,
+main-only release gates and unchanged permissions, using a directly SHA-pinned
+official artifact action instead of weakening policy enforcement.
+
 1. All source paths move under `website/`, except
    `.github/workflows/site-ci.yml`, which belongs at the destination root.
    The original Node application retains its root-relative routes. The separate
